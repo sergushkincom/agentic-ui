@@ -43,6 +43,18 @@ export const metadata: Metadata = {
     title: { default: SITE_TITLE, template: SITE_TITLE_TEMPLATE },
     description: SITE_DESCRIPTION,
   },
+  icons: {
+    icon: [
+      { url: "/icon-16.svg", sizes: "16x16", type: "image/svg+xml" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-16-dark.png", sizes: "16x16", type: "image/png", media: "(prefers-color-scheme: dark)" },
+      { url: "/icon.svg", sizes: "32x32", type: "image/svg+xml" },
+    ],
+    apple: [
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/apple-icon-dark.png", sizes: "180x180", type: "image/png", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

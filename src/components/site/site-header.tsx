@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandMark } from "@/components/site/brand-mark";
 import { CommandMenu } from "@/components/site/command-menu";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { REPO } from "@/lib/registry";
@@ -25,8 +26,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:gap-5 sm:px-4">
         <Link
           href="/"
-          className="shrink-0 rounded-[var(--radius-sm)] font-[family-name:var(--mono)] text-[14px] font-medium tracking-[-0.04em] text-[var(--fg)] sm:text-[15px]"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] font-[family-name:var(--mono)] text-[14px] font-medium tracking-[-0.04em] text-[var(--fg)] sm:text-[15px]"
         >
+          {/* Below 412px the mark crowds the Components link, so the wordmark stands alone. */}
+          <BrandMark className="hidden size-4 min-[412px]:block" />
           agentic-ui
         </Link>
         <nav aria-label="Main" className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto text-[14px] [scrollbar-width:none]">
