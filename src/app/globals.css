@@ -244,3 +244,20 @@ html[data-expanded-preview] footer {
     animation: none;
   }
 }
+
+/* Command palette. Opacity only, so the dialog's position stays put. */
+.command-palette-in {
+  animation: command-palette-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes command-palette-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .command-palette-in {
+    animation: none;
+  }
+}
