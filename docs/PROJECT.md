@@ -13,6 +13,7 @@ Docs site for the agentic-ui components. The pages come first. Colour and motion
 - Home, from the large breakpoint up: a live card with confidence and an override. The bar settles short of the line where the agent asks you. Light and dark use the same tokens. Below that width the first screen is text. Motion stays still when the person asked for less of it. (#15)
 - The second action on the home hero is "See an agent run". It opens the agent-run example. (#15)
 - The line above the home title is the colour legend: `agent` and `you`, the same marks as the components. (#10)
+- The header carries the handoff mark: a violet star for the agent and a blue dot for the person. The tab icon follows light and dark. At 16 px it is the star alone. (#6)
 - Each component page header shows the MIT license, React as available, and SwiftUI and React Native as soon. The shadcn install command sits in that header.
 - The home page installs with `npx shadcn add` and opens on a Start here row: RunGraph, WaitForPerson, AgentDecisionCard, ThinkingState, ToolCallFeed, RunChat.
 - `/r/registry.json` lists every component from `src/lib/registry.ts`.
