@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ConfidenceBar } from "./confidence-bar";
+import { Consequences, ReasonField, type Consequence } from "./consequences";
+import { denialReceipt } from "./format";
 import { AgentMark, Chevron, HumanMark, buttonClass } from "./marks";
 
 export type AgentDecision = {
@@ -25,19 +27,59 @@ export type AgentDecisionCardProps = {
   decision: AgentDecision;
   status: "proposed" | "approved" | "rejected";
   onApprove: () => void;
-  onReject: () => void;
+  /** Called with what the person wrote. Reject opens the reason field first. */
+  onReject: (reason: string) => void;
   /** Who acted, shown after the decision is made. */
   decidedBy?: string;
+  /** Each field, before and after. None, and the card asks "Do this?". */
+  consequences?: Consequence[];
+  /** What the person wrote. Shown on the receipt after a rejection. */
+  reason?: string;
+  /** How the agent changed the plan. Default "The agent changed the plan." */
+  planChange?: string;
 };
 
 /**
  * A decision the agent proposes and a person signs off. Order of reading: what happens, can I
- * undo it, how sure is it, why. Evidence and alternatives are there, but folded.
+ * undo it, how sure is it, why, then what each field becomes. Evidence and alternatives are
+ * folded. Reject asks for a reason. The card then keeps that reason and the change of plan.
  */
-export function AgentDecisionCard({ decision, status, onApprove, onReject, decidedBy = "You" }: AgentDecisionCardProps) {
+export function AgentDecisionCard({
+  decision,
+  status,
+  onApprove,
+  onReject,
+  decidedBy = "You",
+  consequences,
+  reason,
+  planChange,
+}: AgentDecisionCardProps) {
   const [showMore, setShowMore] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const [said, setSaid] = useState<string | undefined>();
+  const [seen, setSeen] = useState(status);
+  const rejectButton = useRef<HTMLButtonElement>(null);
   const d = decision;
   const final = status !== "proposed";
+
+  if (seen !== status) {
+    setSeen(status);
+    setAsking(false);
+    if (status === "proposed") setSaid(undefined);
+  }
+
+  const cancelReject = () => {
+    setAsking(false);
+    requestAnimationFrame(() => rejectButton.current?.focus());
+  };
+
+  const sendReject = (next: string) => {
+    setSaid(next);
+    setAsking(false);
+    onReject(next);
+  };
+
+  const showChanges = status === "proposed" || Boolean(consequences?.length);
 
   return (
     <article className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
@@ -111,21 +153,33 @@ export function AgentDecisionCard({ decision, status, onApprove, onReject, decid
         </div>
       )}
 
-      <footer className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3" aria-live="polite">
+      {showChanges && <Consequences changes={consequences} irreversible={!d.reversible.ok} />}
+
+      <footer className="flex flex-col gap-3 border-t border-[var(--border)] pt-3">
         {final ? (
-          <p className="flex items-center gap-2 text-[13px]">
+          <p className="flex items-start gap-2 text-[13px] leading-relaxed" aria-live="polite">
             <HumanMark label={decidedBy} />
-            {status === "approved" ? "Approved. The agent goes ahead." : "Rejected. The agent won't do this."}
+            <span>
+              {status === "approved" ? "Approved. The agent goes ahead." : denialReceipt(reason ?? said, planChange)}
+            </span>
           </p>
+        ) : asking ? (
+          <ReasonField
+            label="Why reject this?"
+            submitLabel="Reject"
+            placeholder="Say what should change"
+            onSubmit={sendReject}
+            onCancel={cancelReject}
+          />
         ) : (
-          <>
+          <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={onApprove} className={buttonClass.primary}>
               Approve
             </button>
-            <button type="button" onClick={onReject} className={buttonClass.secondary}>
+            <button type="button" ref={rejectButton} onClick={() => setAsking(true)} className={buttonClass.secondary}>
               Reject
             </button>
-          </>
+          </div>
         )}
       </footer>
     </article>

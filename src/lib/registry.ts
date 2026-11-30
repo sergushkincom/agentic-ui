@@ -167,6 +167,7 @@ export const COMPONENTS: ComponentDoc[] = [
       "Each row leads with a human summary. The tool name sits under it in small mono.",
       "Raw input and output are folded per row, for the person who has to audit it.",
       "Failures say what went wrong in plain words, in the row where it happened.",
+      "When a person sends an action back, the next row is the revised plan: what they said, and what the agent will do instead.",
       "A running action's spinner draws itself into a check, or into a warning if the call failed.",
     ],
     usage: `<ToolCallFeed calls={[
@@ -177,12 +178,13 @@ export const COMPONENTS: ComponentDoc[] = [
     output: "PO-7718 · 3 lines · €12,480.00" },
 ]} />`,
     props: [
-      { name: "calls", type: "ToolCall[]", note: "id, tool, summary, status, durationMs, input, output, error." },
+      { name: "calls", type: "ToolCall[]", note: "id, tool, summary, status, durationMs, input, output, error, revision." },
       { name: "title", type: "string", note: "Header. Default \"Actions\"." },
     ],
     a11y: [
       "The list is a polite live region: new calls and status changes are announced.",
       "Status icons carry spoken labels. The icon itself is decorative, and reduced motion swaps it instead of morphing.",
+      "A revised plan is text in the row, with the person mark: what they said, and what the agent will do instead.",
     ],
     notBuilt: ["Cancelling a single call.", "Virtualisation for very long feeds."],
   },
@@ -593,31 +595,47 @@ export const COMPONENTS: ComponentDoc[] = [
     summary: "A decision the agent proposes and a person signs off.",
     question: "What does a person need to read, in what order, to approve an agent's action responsibly?",
     decisions: [
-      "Reading order: what happens, can I undo it, how sure is it, why.",
-      "\"Can't be undone\" is marked in the risk colour, because it changes how carefully people read.",
+      "Reading order: what happens, can I undo it, how sure is it, why, then what each field becomes.",
+      "\"Can't be undone\" is marked in the risk colour, on the badge and on the field list, because it changes how carefully people read.",
+      "Three field rows stay visible. The rest sit behind Show N more. With nothing to compare, the card asks \"Do this?\".",
       "Evidence and the alternatives the agent rejected are there, but folded.",
+      "Reject asks why. The card then keeps the reason and how the agent changed the plan.",
     ],
     usage: `<AgentDecisionCard
   decision={{
     title: "Pay INV-2041 against PO-7718",
-    effect: "Schedules €12,480.00 to Acme Fasteners on 14 Nov.",
+    effect: "Schedules €12,518.00 to Acme Fasteners on 14 Nov.",
     confidence: 0.91,
     reasons: ["Amounts match to the cent", "Goods receipt posted on 6 Nov"],
     reversible: { ok: true, until: "13 Nov, 18:00" },
   }}
+  consequences={[
+    { field: "Amount", before: "€12,480.00", after: "€12,518.00" },
+    { field: "Date", before: "Not scheduled", after: "14 Nov" },
+    { field: "Recipient", before: "No payee", after: "Acme Fasteners" },
+  ]}
   status={status}
+  reason={reason}
   onApprove={() => setStatus("approved")}
-  onReject={() => setStatus("rejected")}
+  onReject={(next) => { setReason(next); setStatus("rejected") }}
 />`,
     props: [
       { name: "decision", type: "AgentDecision", note: "title, effect, confidence, reasons, evidence, alternatives, reversible." },
       { name: "status", type: '"proposed" | "approved" | "rejected"', note: "Replaces the buttons with who decided." },
       { name: "onApprove", type: "() => void", note: "Required." },
-      { name: "onReject", type: "() => void", note: "Required." },
+      { name: "onReject", type: "(reason: string) => void", note: "Called with what the person wrote. Reject opens the reason field first." },
       { name: "decidedBy", type: "string", note: "Name shown after a decision. Default \"You\"." },
+      { name: "consequences", type: "Consequence[]", note: "Each field, before and after. None, and the card asks \"Do this?\"." },
+      { name: "reason", type: "string", note: "What the person wrote. Shown on the receipt after a rejection." },
+      { name: "planChange", type: "string", note: "How the agent changed the plan. Default \"The agent changed the plan.\"" },
     ],
-    a11y: ["The outcome is announced through a polite live region.", "The fold is a button with aria-expanded."],
-    notBuilt: ["Editing the decision before approving. Combine with HumanOverride for that."],
+    a11y: [
+      "The outcome is announced through a polite live region.",
+      "The evidence fold and Show N more are buttons with aria-expanded.",
+      "The reason field has a visible label. Reject moves focus into it. Escape closes it and returns focus to Reject.",
+      "Before and after are text. The risk colour is not the only signal that an action can't be undone.",
+    ],
+    notBuilt: ["Editing the decision before approving. Combine with HumanOverride for that.", "Sending the reason to a model. The parent decides what the agent does next."],
   },
   {
     slug: "wait-for-person",
@@ -628,8 +646,9 @@ export const COMPONENTS: ComponentDoc[] = [
     question: "When a run stops for a person, what do they need in front of them to let it continue?",
     decisions: [
       "The run is paused, and it says so. The agent is not still working, and this is not a scored proposal.",
-      "The question comes first. A reply sends the words back. An approval is Approve or Send back. Either answer resumes the run.",
-      "Until you answer, nothing continues. After you answer, the card is a receipt: what you said, and that the run continues.",
+      "The question comes first. A reply sends the words back. An approval shows the same field list as a decision, then Approve or Send back.",
+      "Send back asks for a reason. After that, the card is a receipt: what the person said, and how the agent changed the plan.",
+      "Until you answer, nothing continues.",
     ],
     usage: `<WaitForPerson
   task="The agent stopped while matching this invoice to PO-7718."
@@ -645,12 +664,16 @@ export const COMPONENTS: ComponentDoc[] = [
       { name: "mode", type: '"reply" | "approval"', note: "A written reply, or Approve and Send back." },
       { name: "status", type: '"waiting" | "resumed"', note: "Waiting holds the run. Resumed shows the receipt." },
       { name: "answer", type: "string", note: "What the person sent. Shown once the run resumes." },
-      { name: "onRespond", type: "(answer: string) => void", note: "The reply text, or \"Approved\", or \"Sent back\"." },
+      { name: "onRespond", type: "(answer: string) => void", note: "The reply text, \"Approved\", or the reason they sent it back with." },
+      { name: "consequences", type: "Consequence[]", note: "Approval only. Each field, before and after. None, and the list asks \"Do this?\"." },
+      { name: "irreversible", type: "boolean", note: "Approval only. The list uses the risk colour. Default false." },
+      { name: "planChange", type: "string", note: "After send back, how the agent changed the plan." },
     ],
     a11y: [
-      "The question labels the reply field.",
-      "Pause and resume are announced through a polite live region.",
-      "Escape clears an unsent reply and leaves focus in the field. The run stays paused.",
+      "The question labels the reply field. The send-back reason has its own visible label.",
+      "Pause and resume are announced through a polite live region. The receipt is announced too.",
+      "Escape clears an unsent reply, or closes an unsent send-back reason and returns focus to Send back. The run stays paused.",
+      "Show N more is a button with aria-expanded. Before and after are text.",
       "The waiting mark pulses, and holds still when reduced motion is on. The resume check morphs, or swaps.",
     ],
     notBuilt: [

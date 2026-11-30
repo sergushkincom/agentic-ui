@@ -73,6 +73,11 @@ describe("agent run, match path", () => {
     assert.equal(proposal.override?.value, RECEIPT_COST_CENTRE);
     assert.equal(proposal.decision?.status, "proposed");
     assert.equal(proposal.decision?.data.confidence, DECISION_CONFIDENCE);
+    assert.deepEqual(
+      proposal.decision?.data.consequences.slice(0, 3).map((row) => row.field),
+      ["Amount", "Date", "Recipient"],
+    );
+    assert.ok((proposal.decision?.data.consequences.length ?? 0) > 3);
     assert.equal(confidenceBand(DECISION_CONFIDENCE, ASK_BELOW), "sure");
     assert.ok(proposal.decision?.data.effect.includes(RECEIPT_COST_CENTRE));
     assert.equal(proposal.boundary?.status, "ok");
@@ -90,16 +95,26 @@ describe("agent run, match path", () => {
     const approved = runReducer(proposed, { type: "approve" });
     assert.equal(projectRun(approved).phase, "approved");
     assert.equal(projectRun(approved).decision?.status, "approved");
-    assert.equal(runReducer(approved, { type: "reject" }), approved);
+    assert.equal(runReducer(approved, { type: "reject", reason: "Too late" }), approved);
 
     const edited = runReducer(approved, { type: "override", value: "4300 · Stores" });
     const editedView = projectRun(edited);
     assert.equal(editedView.phase, "approved");
     assert.ok(editedView.decision?.data.effect.includes("4300 · Stores"));
 
-    const rejected = runReducer(proposed, { type: "reject" });
-    assert.equal(projectRun(rejected).phase, "rejected");
-    assert.equal(projectRun(rejected).announcement, "You rejected the payment.");
+    const blank = runReducer(proposed, { type: "reject", reason: "   " });
+    assert.equal(blank, proposed);
+
+    const rejected = runReducer(proposed, { type: "reject", reason: "Put the €38 delivery on cost centre 4200" });
+    const rejectedView = projectRun(rejected);
+    assert.equal(rejectedView.phase, "rejected");
+    assert.equal(rejectedView.announcement, "You sent the payment back. The agent changed the plan.");
+    assert.equal(rejectedView.decision?.reason, "Put the €38 delivery on cost centre 4200");
+    assert.equal(rejectedView.calls.length, 5);
+    assert.ok(rejectedView.calls.slice(0, 4).every((call) => call.status === "done"));
+    assert.equal(rejectedView.calls[4]?.summary, "Change the plan for INV-2041");
+    assert.equal(rejectedView.calls[4]?.revision?.said, "Put the €38 delivery on cost centre 4200");
+    assert.match(rejectedView.calls[4]?.revision?.plan ?? "", /changed the plan/);
   });
 
   it("stops the stream early and still lets the person finish", () => {

@@ -26,11 +26,43 @@ describe("demo scenario controls", () => {
     assert.match(component, /<StatusMorph glyph=\{glyph\}/);
   });
 
+  it("decision card lists field changes, including a risk-coloured close, and asks why on reject", () => {
+    const source = read("src/app/components/demos/agent-decision-card.tsx");
+    assert.match(source, /value: "pay"/);
+    assert.match(source, /value: "close"/);
+    assert.match(source, /value: "ask"/);
+    assert.match(source, /field: "Amount"/);
+    assert.match(source, /field: "Date"/);
+    assert.match(source, /field: "Recipient"/);
+    const component = read("src/components/agentic/agent-decision-card.tsx");
+    assert.match(component, /<Consequences/);
+    assert.match(component, /irreversible=\{!d\.reversible\.ok\}/);
+    assert.match(component, /<ReasonField/);
+    const list = read("src/components/agentic/consequences.tsx");
+    assert.match(list, /Show \$\{rest\} more/);
+    assert.match(list, /Do this\?/);
+    assert.match(list, /var\(--risk/);
+  });
+
+  it("wait for person approval reuses the field list, and denial with reason is its own scenario", () => {
+    const source = read("src/app/components/demos/wait-for-person.tsx");
+    assert.match(source, /value: "approval"/);
+    assert.match(source, /value: "denial"/);
+    assert.match(source, /Denial with reason/);
+    assert.match(source, /field: "Amount"/);
+    const component = read("src/components/agentic/wait-for-person.tsx");
+    assert.match(component, /<Consequences/);
+    assert.match(component, /<ReasonField/);
+    assert.match(component, /label="Why send this back\?"/);
+  });
+
   it("tool call feed reaches the spinner, the check and the warning from its scenario switch", () => {
     const source = read("src/app/components/demos/tool-call-feed.tsx");
     assert.match(source, /<Segmented/);
     assert.match(source, /value: "ok"/);
     assert.match(source, /value: "fail"/);
+    assert.match(source, /value: "sent-back"/);
+    assert.match(source, /revision:/);
     const component = read("src/components/agentic/tool-call-feed.tsx");
     assert.match(component, /status === "running" \? "spinner" : status === "done" \? "check" : status === "failed" \? "alert"/);
     assert.match(component, /<StatusMorph glyph=\{glyph\}/);

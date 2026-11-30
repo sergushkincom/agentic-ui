@@ -102,13 +102,14 @@ export const KEYBOARD: Record<string, KeyboardRow[]> = {
     { key: "Escape", action: "Clears the search and shows every step again." },
   ],
   "agent-decision-card": [
-    { key: "Enter", action: "Activates the focused control: Approve, Reject, or the evidence disclosure." },
-    { key: "Space", action: "Activates the focused control: Approve, Reject, or the evidence disclosure." },
+    { key: "Enter", action: "Activates the focused control: Approve, Reject, the evidence disclosure, or Show N more. In the reason field, sends the reason." },
+    { key: "Space", action: "Activates the focused control: Approve, Reject, the evidence disclosure, or Show N more. In the reason field, types a space." },
+    { key: "Escape", action: "While a rejection reason is unsent, closes the field and moves focus back to Reject. The proposal stays open." },
   ],
   "wait-for-person": [
-    { key: "Enter", action: "Sends a reply that is not empty. Activates Approve or Send back when that button is focused." },
-    { key: "Space", action: "Activates the focused button. In the reply field, types a space." },
-    { key: "Escape", action: "While a reply is unsent, clears it and keeps the run paused." },
+    { key: "Enter", action: "Sends a reply that is not empty. Activates Approve, Send back, or Show N more when that control is focused. In the send-back field, sends the reason." },
+    { key: "Space", action: "Activates the focused button. In the reply or reason field, types a space." },
+    { key: "Escape", action: "Clears an unsent reply, or closes an unsent send-back reason and moves focus back to Send back. The run stays paused." },
   ],
   "connection-picker": [
     { key: "Enter", action: "Selects the focused account. Activates Sign in, Set up manually, Save, or Cancel. In a manual field, saves the setup." },

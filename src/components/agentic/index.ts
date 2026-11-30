@@ -21,6 +21,13 @@ export { RunNode, type RunNodeProps, type RunNodeStatus } from "./run-node";
 export { RunGraph, type RunGraphProps, type RunGraphStep, type RunGraphPhase } from "./run-graph";
 export { StepPicker, type StepPickerProps, type StepChoice } from "./step-picker";
 export { AgentDecisionCard, type AgentDecisionCardProps, type AgentDecision } from "./agent-decision-card";
+export {
+  Consequences,
+  ReasonField,
+  type ConsequencesProps,
+  type Consequence,
+  type ReasonFieldProps,
+} from "./consequences";
 export { WaitForPerson, type WaitForPersonProps, type WaitMode } from "./wait-for-person";
 export { ConnectionPicker, type ConnectionPickerProps, type ConnectionAccount, type ConnectionMode } from "./connection-picker";
 export { FallbackBoundary, type FallbackBoundaryProps, type AgentRunStatus } from "./fallback-boundary";

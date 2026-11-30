@@ -3,7 +3,8 @@
  * a function, a rendered mark, or a field. Children are drawn inside their parent.
  * ToolCallFeed nests Row, and Row's status icon nests StatusMorph, matching the source.
  * RunGraph nests the phase pill, each RunNode, the edge between them, and AddStep.
- * AgentDecisionCard keeps the disclosure and the decision footer as nested regions.
+ * AgentDecisionCard keeps the disclosure, the field list, the reason field and the decision footer as nested regions.
+ * WaitForPerson nests the same field list and reason field beside the pause.
  * StepInspector nests InputPane, ParameterPane and OutputPane.
  */
 
@@ -158,6 +159,11 @@ export const ANATOMY: Record<string, readonly AnatomyNode[]> = {
             { name: "tool", answers: "Which system call was that?" },
             { name: "durationMs", answers: "How long did a finished action take?" },
             { name: "error", answers: "What went wrong, in plain words?" },
+            {
+              name: "revision",
+              answers: "Did a person send this action back, and what will the agent do instead?",
+              children: [{ name: "HumanMark", answers: "Who sent the action back?" }],
+            },
             { name: "Chevron", answers: "Is the raw input and output open?" },
             { name: "input", answers: "What was sent to the tool?" },
             { name: "output", answers: "What came back?" },
@@ -209,6 +215,16 @@ export const ANATOMY: Record<string, readonly AnatomyNode[]> = {
             { name: "alternatives", answers: "What else did the agent consider, and why not?" },
           ],
         },
+        {
+          name: "Consequences",
+          answers: "What does each field become if this goes ahead?",
+          children: [{ name: "consequences", answers: "Which fields change, and from what to what?" }],
+        },
+        {
+          name: "ReasonField",
+          answers: "Why is the person rejecting this?",
+          children: [{ name: "label", answers: "What is the reason field called?" }],
+        },
         { name: "onApprove", answers: "Will the person let the agent go ahead?" },
         { name: "onReject", answers: "Will the person stop this action?" },
         {
@@ -256,6 +272,31 @@ export const ANATOMY: Record<string, readonly AnatomyNode[]> = {
             },
           ],
         },
+      ],
+    },
+  ],
+  "wait-for-person": [
+    {
+      name: "WaitForPerson",
+      answers: "What is the run waiting for, and has the person answered?",
+      children: [
+        { name: "HumanMark", answers: "Who is the run waiting on?" },
+        { name: "PauseMark", answers: "Is the run held, rather than still working?" },
+        { name: "StatusMorph", answers: "Has the run resumed?" },
+        { name: "prompt", answers: "What is the question?" },
+        { name: "task", answers: "What was the run doing when it stopped?" },
+        {
+          name: "Consequences",
+          answers: "What changes if the person approves?",
+          children: [{ name: "consequences", answers: "Which fields change, and from what to what?" }],
+        },
+        {
+          name: "ReasonField",
+          answers: "Why is the person sending this back?",
+          children: [{ name: "label", answers: "What is the reason field called?" }],
+        },
+        { name: "onRespond", answers: "What did the person send?" },
+        { name: "answer", answers: "What does the receipt say they said?" },
       ],
     },
   ],

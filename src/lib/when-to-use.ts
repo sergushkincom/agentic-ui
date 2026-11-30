@@ -213,7 +213,7 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
   "tool-call-feed": {
     useWhen: [
       "The agent touched other systems, and a person should see those actions in order, each as a sentence.",
-      "Someone may need the tool name, the duration, and the raw input and output, folded under that sentence. A failure says what went wrong in the row where it happened.",
+      "Someone may need the tool name, the duration, and the raw input and output, folded under that sentence. A failure says what went wrong in the row where it happened. After a person sends an action back, the next row is the revised plan rather than the end of the feed.",
     ],
     instead: [
       {
@@ -280,8 +280,9 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
   },
   "agent-decision-card": {
     useWhen: [
-      "The agent proposes one action and a person has to approve or reject it.",
+      "The agent proposes one action and a person has to approve or reject it. Before the buttons, each field shows what it is now and what it becomes.",
       "The person should read, in order, what happens, whether it can be undone, how sure the agent is, and why. Evidence and the alternatives it rejected stay folded.",
+      "Rejecting asks for a reason. The card then keeps what the person said and how the agent changed the plan.",
     ],
     instead: [
       {
@@ -297,7 +298,7 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
   "wait-for-person": {
     useWhen: [
       "A run has stopped and will not continue until a person replies or approves. The screen should say it is waiting for you, and show the question.",
-      "After the answer, the same place should become a receipt: what was said, and that the run continues.",
+      "Approval shows the same field-by-field changes as a decision. Send back asks for a reason, and the card becomes a receipt of what was said and how the plan changed.",
     ],
     instead: [
       {

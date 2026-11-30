@@ -191,6 +191,11 @@ const PREVIEWS: Record<string, React.ReactNode> = {
           reasons: ["All three lines match the order"],
           reversible: { ok: true, until: "13 Nov, 18:00" },
         }}
+        consequences={[
+          { field: "Amount", before: "€12,480.00", after: "€12,518.00" },
+          { field: "Date", before: "Not scheduled", after: "14 Nov" },
+          { field: "Recipient", before: "No payee", after: "Acme Fasteners" },
+        ]}
         status="proposed"
         onApprove={noop}
         onReject={noop}

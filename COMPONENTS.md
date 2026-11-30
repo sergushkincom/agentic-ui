@@ -22,3 +22,5 @@ Live docs for each: `/components/<slug>` on the docs site.
 - ConnectionPicker — `connection-picker`
 - FallbackBoundary — `fallback-boundary`
 - StepError — `step-error`
+
+Shared by AgentDecisionCard and WaitForPerson, not its own page: Consequences — `consequences.tsx`.
