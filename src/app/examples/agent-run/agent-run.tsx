@@ -33,6 +33,7 @@ const PROGRESS_WORD: Record<ProgressState, string> = {
 /**
  * One scripted run of all seven components. The agent parts advance on a timer.
  * The run pauses for the cost-centre override and for approve or reject.
+ * Reject asks for a reason, then the feed shows the revised plan.
  */
 export function AgentRun() {
   const [state, dispatch] = useReducer(runReducer, undefined, () => freshRun("match"));
@@ -147,9 +148,12 @@ export function AgentRun() {
             >
               <AgentDecisionCard
                 decision={view.decision.data}
+                consequences={view.decision.data.consequences}
                 status={view.decision.status}
+                reason={view.decision.reason}
+                planChange={view.decision.planChange}
                 onApprove={() => dispatch({ type: "approve" })}
-                onReject={() => dispatch({ type: "reject" })}
+                onReject={(reason) => dispatch({ type: "reject", reason })}
               />
             </FallbackBoundary>
           </div>

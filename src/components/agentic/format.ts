@@ -56,3 +56,30 @@ export function countWords(text: string): number {
   const t = text.trim();
   return t ? t.split(/\s+/).length : 0;
 }
+
+/** How many field changes stay on screen before the rest are asked for. */
+export const CONSEQUENCE_ROWS = 3;
+
+/** The sentence after a person's reason, when the caller does not supply its own. */
+export const PLAN_CHANGED = "The agent changed the plan.";
+
+/**
+ * Rows to draw, and how many sit past the first three.
+ * `rest` stays put when the list is open, so the control can offer to fold it again.
+ */
+export function splitConsequenceRows<T>(rows: readonly T[], open: boolean): { shown: readonly T[]; rest: number } {
+  const rest = Math.max(0, rows.length - CONSEQUENCE_ROWS);
+  if (open || rest === 0) return { shown: rows, rest };
+  return { shown: rows.slice(0, CONSEQUENCE_ROWS), rest };
+}
+
+/**
+ * What a card says after someone refuses: their words, then how the plan moved.
+ * A blank reason leaves only the plan. A trailing stop on the reason is not doubled.
+ */
+export function denialReceipt(said: string | undefined, plan?: string): string {
+  const change = plan?.trim() || PLAN_CHANGED;
+  const words = said?.trim().replace(/[.?!]+$/, "") ?? "";
+  if (!words) return change;
+  return `You said: ${words}. ${change}`;
+}

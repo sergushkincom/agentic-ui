@@ -4,7 +4,7 @@ How this repo is organized, and how to add a component.
 
 ## Layout
 
-- `src/components/agentic/` — the library. One file per component. Shared pieces: `format.ts`, `marks.tsx`, `keyboard.ts`, `stroke-morph.ts`, `status-morph.tsx`. The barrel is `index.ts`.
+- `src/components/agentic/` — the library. One file per component. Shared pieces: `format.ts`, `marks.tsx`, `keyboard.ts`, `stroke-morph.ts`, `status-morph.tsx`, `consequences.tsx`. The barrel is `index.ts`.
 - `src/lib/registry.ts` — `COMPONENTS`. The home grid, the sidebar, each docs page, the sitemap, search, `/llms.txt` and `/r/registry.json` read this list. Do not keep a second list of components.
 - `src/app/components/demos/` — one live demo per component. `src/app/components/demos.tsx` maps a slug to that demo. `src/lib/demo-source.ts` is the file the Code tab reads. `src/app/previews.tsx` is the static card on the home page.
 - `src/app/components/[slug]/page.tsx` — the docs page: header, demo, design question, anatomy, when to use, usage, files, props, accessibility, what was left out.

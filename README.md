@@ -45,6 +45,8 @@ RunGraph steps advance one by one, WaitForPerson asks for approval, then RunLog 
 
 Each docs page has a live demo with scenarios, the design decisions, usage, props, accessibility notes and a "Deliberately not built" list.
 
+AgentDecisionCard and the approval mode of WaitForPerson share `Consequences`: what each field is now, what it becomes, three rows, then Show N more. An action that can't be undone uses the risk colour. With nothing to compare, the question is "Do this?". Reject and Send back ask for a reason, and the card keeps what was said. ToolCallFeed shows the revised plan as the next turn.
+
 ## Use them
 
 Not an npm package, on purpose. The shadcn CLI copies the source into your project.
@@ -70,7 +72,7 @@ Next.js 15 (App Router), React 19, TypeScript strict, Tailwind CSS 4. Fake data 
 
 ## Layout
 
-- `src/components/agentic/` — the library. One file per component, `format.ts` for pure logic, `marks.tsx` for shared marks and buttons, `stroke-morph.ts` for the working-status stroke morph.
+- `src/components/agentic/` — the library. One file per component, `format.ts` for pure logic, `marks.tsx` for shared marks and buttons, `consequences.tsx` for the shared before/after list, `stroke-morph.ts` for the working-status stroke morph.
 - `src/lib/registry.ts` — every docs page, and `/r/registry.json`, renders from this list.
 - `src/app/components/demos.tsx` — the live demos.
 - `src/app/r/[name]/route.ts` — one component's shadcn registry item.

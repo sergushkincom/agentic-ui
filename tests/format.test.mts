@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { clamp01, confidenceBand, countWords, formatDuration, formatLogTime, formatPercent } from "../src/components/agentic/format.ts";
+import {
+  clamp01,
+  confidenceBand,
+  countWords,
+  denialReceipt,
+  formatDuration,
+  formatLogTime,
+  formatPercent,
+  splitConsequenceRows,
+} from "../src/components/agentic/format.ts";
 
 describe("confidenceBand", () => {
   it("asks a person below the threshold", () => {
@@ -45,5 +54,26 @@ describe("formatters", () => {
   it("counts words", () => {
     assert.equal(countWords("  "), 0);
     assert.equal(countWords("INV-2041 matches PO-7718."), 3);
+  });
+  it("keeps three consequence rows in view", () => {
+    const rows = ["Amount", "Date", "Recipient", "Delivery", "Cost centre"];
+    const closed = splitConsequenceRows(rows, false);
+    assert.deepEqual(closed.shown, ["Amount", "Date", "Recipient"]);
+    assert.equal(closed.rest, 2);
+    assert.equal(splitConsequenceRows(rows, true).shown.length, 5);
+    assert.equal(splitConsequenceRows(rows.slice(0, 3), false).rest, 0);
+    assert.equal(splitConsequenceRows([], false).rest, 0);
+  });
+  it("writes a denial receipt from what was said", () => {
+    assert.equal(
+      denialReceipt("put the €38 delivery on cost centre 4200"),
+      "You said: put the €38 delivery on cost centre 4200. The agent changed the plan.",
+    );
+    assert.equal(denialReceipt("Hold it."), "You said: Hold it. The agent changed the plan.");
+    assert.equal(denialReceipt("  "), "The agent changed the plan.");
+    assert.equal(
+      denialReceipt("Leave it open", "The agent changed the plan: PO-7718 stays open."),
+      "You said: Leave it open. The agent changed the plan: PO-7718 stays open.",
+    );
   });
 });

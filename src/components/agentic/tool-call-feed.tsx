@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { formatDuration } from "./format";
+import { denialReceipt, formatDuration } from "./format";
 import { nextEnabledIndex } from "./keyboard";
-import { Chevron } from "./marks";
+import { Chevron, HumanMark } from "./marks";
 import { StatusMorph } from "./status-morph";
 
 export type ToolCall = {
@@ -18,6 +18,11 @@ export type ToolCall = {
   output?: string;
   /** For failed calls: what went wrong, in plain words. */
   error?: string;
+  /**
+   * Set when this row is the agent changing the plan after a person said no.
+   * The feed shows the turn. It does not stop on the refusal.
+   */
+  revision?: { said: string; plan: string };
 };
 
 export type ToolCallFeedProps = { calls: ToolCall[]; title?: string };
@@ -73,36 +78,51 @@ function hasDetail(call: ToolCall | undefined) {
 function Row({ call, tabIndex, onFocus }: { call: ToolCall; tabIndex?: number; onFocus: () => void }) {
   const [open, setOpen] = useState(false);
   const canOpen = Boolean(call.input || call.output || call.error);
+  const rowClass = "flex w-full items-start gap-2.5 px-3 py-2.5 text-left";
+  const body = (
+    <>
+      <StatusIcon status={call.status} />
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className={`text-[13px] ${call.status === "queued" ? "text-[var(--fg-muted)]" : ""}`}>{call.summary}</span>
+        <span className="truncate font-[family-name:var(--mono)] text-[11px] text-[var(--fg-muted)]">{call.tool}</span>
+        {call.status === "failed" && call.error && <span className="text-xs text-[var(--risk)]">{call.error}</span>}
+      </span>
+      <span className="shrink-0 pt-px text-xs tabular-nums text-[var(--fg-muted)]">
+        {call.status === "done" || call.status === "failed"
+          ? call.durationMs !== undefined && formatDuration(call.durationMs)
+          : call.status === "running"
+            ? "running"
+            : "queued"}
+      </span>
+      {canOpen && (
+        <span className="pt-0.5 text-[var(--fg-muted)]">
+          <Chevron open={open} />
+        </span>
+      )}
+    </>
+  );
   return (
     <li>
-      <button
-        type="button"
-        disabled={!canOpen}
-        tabIndex={tabIndex}
-        aria-expanded={canOpen ? open : undefined}
-        onClick={() => setOpen((o) => !o)}
-        onFocus={onFocus}
-        className="flex w-full items-start gap-2.5 px-3 py-2.5 text-left disabled:cursor-default"
-      >
-        <StatusIcon status={call.status} />
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className={`text-[13px] ${call.status === "queued" ? "text-[var(--fg-muted)]" : ""}`}>{call.summary}</span>
-          <span className="truncate font-[family-name:var(--mono)] text-[11px] text-[var(--fg-muted)]">{call.tool}</span>
-          {call.status === "failed" && call.error && <span className="text-xs text-[var(--risk)]">{call.error}</span>}
-        </span>
-        <span className="shrink-0 pt-px text-xs tabular-nums text-[var(--fg-muted)]">
-          {call.status === "done" || call.status === "failed"
-            ? call.durationMs !== undefined && formatDuration(call.durationMs)
-            : call.status === "running"
-              ? "running"
-              : "queued"}
-        </span>
-        {canOpen && (
-          <span className="pt-0.5 text-[var(--fg-muted)]">
-            <Chevron open={open} />
-          </span>
-        )}
-      </button>
+      {canOpen ? (
+        <button
+          type="button"
+          tabIndex={tabIndex}
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          onFocus={onFocus}
+          className={rowClass}
+        >
+          {body}
+        </button>
+      ) : (
+        <div className={rowClass}>{body}</div>
+      )}
+      {call.revision && (
+        <p className="flex flex-wrap items-start gap-2 px-3 pb-3 text-[13px] leading-relaxed">
+          <HumanMark label="You" />
+          <span>{denialReceipt(call.revision.said, call.revision.plan)}</span>
+        </p>
+      )}
       {open && canOpen && (
         <div className="mx-3 mb-3 flex flex-col gap-2 rounded-[var(--radius-sm)] bg-[var(--surface-2)] p-2.5 font-[family-name:var(--mono)] text-[11px] leading-relaxed">
           {call.input && (

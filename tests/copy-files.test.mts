@@ -165,6 +165,7 @@ const EXPECTED: Record<string, { files: string[]; packages: string[] }> = {
       TOKENS,
       "src/components/agentic/agent-decision-card.tsx",
       "src/components/agentic/confidence-bar.tsx",
+      "src/components/agentic/consequences.tsx",
       "src/components/agentic/format.ts",
       "src/components/agentic/marks.tsx",
     ],
@@ -173,6 +174,8 @@ const EXPECTED: Record<string, { files: string[]; packages: string[] }> = {
   "wait-for-person": {
     files: [
       TOKENS,
+      "src/components/agentic/consequences.tsx",
+      "src/components/agentic/format.ts",
       "src/components/agentic/marks.tsx",
       "src/components/agentic/status-morph.tsx",
       "src/components/agentic/stroke-morph.ts",

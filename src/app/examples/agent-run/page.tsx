@@ -26,8 +26,8 @@ export default function AgentRunPage() {
         <h1 className="site-display">One agent run</h1>
         <p className="text-[15px] leading-relaxed text-[var(--fg-muted)] sm:text-[17px]">
           An agent matches supplier invoice INV-2041 to purchase order PO-7718. It shows its work, stops where it is
-          unsure, and waits for you to approve the payment. Switch to ERP fails to see the same run stop and hand the
-          task back.
+          unsure, and waits for you to approve the payment or send it back with a reason. Switch to ERP fails to see
+          the same run stop and hand the task back.
         </p>
       </header>
 

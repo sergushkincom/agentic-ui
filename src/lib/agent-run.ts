@@ -4,6 +4,8 @@
  * so the flow is deterministic and testable. No clocks, no network.
  */
 
+import { PLAN_CHANGED } from "../components/agentic/format";
+
 export type Scenario = "match" | "erp-fails";
 
 export type RunPhase =
@@ -26,6 +28,8 @@ export type RunState = {
   costCentre: string;
   costSource: "agent" | "human";
   decision: "approved" | "rejected" | null;
+  /** What the person wrote when they sent the payment back. */
+  rejectionReason: string | null;
   /** Person took the manual path out of a failure. */
   manual: boolean;
   /** Bumps on restart so the page can remount components that keep their own state. */
@@ -37,7 +41,7 @@ export type RunEvent =
   | { type: "stop-stream" }
   | { type: "override"; value: string }
   | { type: "approve" }
-  | { type: "reject" }
+  | { type: "reject"; reason: string }
   | { type: "take-over" }
   | { type: "retry" }
   | { type: "restart" }
@@ -140,6 +144,7 @@ export type CallView = {
   input?: Record<string, string | number | boolean>;
   output?: string;
   error?: string;
+  revision?: { said: string; plan: string };
 };
 
 export type DecisionView = {
@@ -151,6 +156,7 @@ export type DecisionView = {
   evidence: { label: string; value: string }[];
   alternatives: { label: string; whyNot: string }[];
   reversible: { ok: true; until: string };
+  consequences: { field: string; before: string; after: string }[];
 };
 
 export type ProgressState = "done" | "current" | "upcoming" | "failed";
@@ -171,7 +177,12 @@ export type RunView = {
   stream: { text: string; status: "streaming" | "done" | "stopped" } | null;
   confidence: { value: number; askBelow: number; basis: string } | null;
   override: { value: string; source: "agent" | "human"; reason: string } | null;
-  decision: { data: DecisionView; status: "proposed" | "approved" | "rejected" } | null;
+  decision: {
+    data: DecisionView;
+    status: "proposed" | "approved" | "rejected";
+    reason?: string;
+    planChange?: string;
+  } | null;
   /** Outcome slot. "ok" wraps the decision or the manual receipt. */
   boundary: { status: "running" | "failed" | "ok"; reason?: string } | null;
   receipt: string | null;
@@ -186,6 +197,7 @@ export function freshRun(scenario: Scenario = "match", runId = 1): RunState {
     costCentre: AGENT_COST_CENTRE,
     costSource: "agent",
     decision: null,
+    rejectionReason: null,
     manual: false,
     runId,
   };
@@ -252,9 +264,12 @@ export function runReducer(state: RunState, event: RunEvent): RunState {
     case "approve":
       if (phaseOf(state) !== "decision") return state;
       return { ...state, decision: "approved" };
-    case "reject":
+    case "reject": {
       if (phaseOf(state) !== "decision") return state;
-      return { ...state, decision: "rejected" };
+      const reason = event.reason.trim();
+      if (!reason) return state;
+      return { ...state, decision: "rejected", rejectionReason: reason };
+    }
     case "take-over":
       if (phaseOf(state) !== "failed") return state;
       return { ...state, manual: true };
@@ -324,7 +339,7 @@ function announcementFor(phase: RunPhase): string {
     case "approved":
       return "You approved the payment.";
     case "rejected":
-      return "You rejected the payment.";
+      return "You sent the payment back. The agent changed the plan.";
     case "failed":
       return "The run stopped at the goods receipt.";
     case "manual":
@@ -371,6 +386,13 @@ function decisionFor(costCentre: string): DecisionView {
       { label: "Pay now", whyNot: "there is no early-payment discount on this supplier" },
     ],
     reversible: { ok: true, until: "13 Nov, 18:00" },
+    consequences: [
+      { field: "Amount", before: "€12,480.00", after: "€12,518.00" },
+      { field: "Date", before: "Not scheduled", after: "14 Nov" },
+      { field: "Recipient", before: "No payee", after: "Acme Fasteners" },
+      { field: "Delivery", before: "Not on the order", after: "€38.00" },
+      { field: "Cost centre", before: "4200 · Assembly", after: costCentre },
+    ],
   };
 }
 
@@ -398,6 +420,17 @@ export function projectRun(state: RunState): RunView {
       error: status === "failed" ? def.error : undefined,
     };
   });
+
+  if (state.rejectionReason) {
+    calls.push({
+      id: "revision",
+      tool: "erp.revise_draft",
+      summary: "Change the plan for INV-2041",
+      status: "done",
+      durationMs: 160,
+      revision: { said: state.rejectionReason, plan: PLAN_CHANGED },
+    });
+  }
 
   const showPerson = phase === "uncertain" || phase === "decision" || phase === "approved" || phase === "rejected";
   const showStream = state.scenario === "match" && state.beat >= streamStartBeat();
@@ -432,7 +465,12 @@ export function projectRun(state: RunState): RunView {
       ? { value: state.costCentre, source: state.costSource, reason: FIELD_REASON }
       : null,
     decision: showDecision
-      ? { data: decisionFor(state.costCentre), status: state.decision ?? "proposed" }
+      ? {
+          data: decisionFor(state.costCentre),
+          status: state.decision ?? "proposed",
+          reason: state.rejectionReason ?? undefined,
+          planChange: state.decision === "rejected" ? PLAN_CHANGED : undefined,
+        }
       : null,
     boundary,
     receipt: phase === "manual" ? MANUAL_RECEIPT : null,
