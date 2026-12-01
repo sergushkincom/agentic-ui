@@ -56,7 +56,7 @@ export function filesToCopy(file: string, exportName: string, root = process.cwd
     const rel = queue.pop();
     if (!rel || seen.has(rel)) continue;
     seen.add(rel);
-    const source = readFileSync(join(root, rel), "utf8");
+    const source = readFileSync(join(/* turbopackIgnore: true */ root, rel), "utf8");
     if (rel === entry && !new RegExp(`export (?:async )?(?:function|class) ${exportName}\\b`).test(source)) {
       throw new Error(`${entry} does not export ${exportName}`);
     }
@@ -267,7 +267,7 @@ function resolveExisting(absBase: string, root: string, spec: string, fromRel: s
     join(absBase, "index.tsx"),
   ];
   for (const candidate of candidates) {
-    if (existsSync(candidate) && statSync(candidate).isFile()) return repoRelative(root, candidate);
+    if (existsSync(/* turbopackIgnore: true */ candidate) && statSync(/* turbopackIgnore: true */ candidate).isFile()) return repoRelative(root, candidate);
   }
   throw new Error(`Cannot resolve "${spec}" from ${fromRel}`);
 }
