@@ -40,6 +40,6 @@ export function demoSource(slug: string): { filename: string; code: string } {
   if (!entry) throw new Error(`No demo source for ${slug}`);
   return {
     filename: demoFilename(entry.file),
-    code: readFileSync(join(process.cwd(), entry.file), "utf8"),
+    code: readFileSync(join(/* turbopackIgnore: true */ process.cwd(), entry.file), "utf8"),
   };
 }
