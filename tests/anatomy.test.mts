@@ -94,6 +94,7 @@ describe("anatomy", () => {
     assert.deepEqual(Object.keys(ANATOMY).sort(), [
       "agent-decision-card",
       "agent-harness",
+      "generative-answer",
       "run-chat",
       "run-graph",
       "run-log",

@@ -13,6 +13,7 @@ import {
   StepInspector,
   HumanOverride,
   StreamingText,
+  GenerativeAnswer,
   ThinkingState,
   RunLog,
   RunHistory,
@@ -30,6 +31,27 @@ const noop = () => {};
 const PREVIEWS: Record<string, React.ReactNode> = {
   "streaming-text": (
     <StreamingText text="INV-2041 from Acme Fasteners matches purchase order PO-7718. All three lines agree on" status="streaming" onStop={noop} />
+  ),
+  "generative-answer": (
+    <div className="origin-top-left scale-[0.86] w-[116%]">
+      <GenerativeAnswer
+        lead="INV-2041 matches PO-7718."
+        tail=""
+        status="done"
+        blockState="ready"
+        placeholders={4}
+        block={{
+          kind: "table",
+          caption: "INV-2041 against PO-7718",
+          columns: ["Line", "Invoice", "Order", "Check"],
+          rows: [
+            ["Hex bolts M8", "200 · €4.20", "200 · €4.20", "Match"],
+            ["Washers", "200 · €0.40", "200 · €0.40", "Match"],
+            ["Delivery", "€38.00", "Allowed", "Match"],
+          ],
+        }}
+      />
+    </div>
   ),
   "agent-harness": (
     <AgentHarness

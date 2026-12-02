@@ -36,6 +36,26 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
         slug: "tool-call-feed",
         when: "you are showing calls into other systems. Each row leads with a sentence a person can read, and the tool name and raw input stay folded.",
       },
+      {
+        slug: "generative-answer",
+        when: "the answer is an interface: a table or a confirmation that assembles inside the reply, not only words.",
+      },
+    ],
+  },
+  "generative-answer": {
+    useWhen: [
+      "The agent's answer is an interface: a table or a confirmation inside the reply, and it should assemble as the words arrive.",
+      "The person should approve or reject from that card once it has filled in, without leaving the answer.",
+    ],
+    instead: [
+      {
+        slug: "streaming-text",
+        when: "the answer is only words, and a caret at the writing edge is enough. It does not assemble a table or a card.",
+      },
+      {
+        slug: "agent-decision-card",
+        when: "the person needs confidence, evidence, field-by-field changes, and a reason for rejection. This reply does not score the decision.",
+      },
     ],
   },
   "agent-harness": {
@@ -292,6 +312,10 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
       {
         slug: "confidence-bar",
         when: "you only need how sure the agent is, without approve and reject.",
+      },
+      {
+        slug: "generative-answer",
+        when: "the approve or reject sits inside a reply that is still streaming, and you do not need confidence, evidence, or a reason.",
       },
     ],
   },

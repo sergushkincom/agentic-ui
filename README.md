@@ -6,7 +6,7 @@
 
 [DENYS: one sentence, in your words, on what this library is for.]
 
-React components for products where an agent does part of the work: streaming text, thinking states, confidence, step inspection, expressions, pinned output, human override, tool calls, decisions and fallbacks.
+React components for products where an agent does part of the work: streaming text, generative answers, thinking states, confidence, step inspection, expressions, pinned output, human override, tool calls, decisions and fallbacks.
 
 Every component answers one question people actually ask when software acts for them: **what is it doing, how sure is it, and where can I step in?**
 
@@ -23,6 +23,7 @@ RunGraph steps advance one by one, WaitForPerson asks for approval, then RunLog 
 | Component | The design question |
 |---|---|
 | `StreamingText` | How do you show an answer that is still being written, without making people read a moving target? |
+| `GenerativeAnswer` | When the answer is a table or a decision, how do you show it arriving as an interface, not only as text? |
 | `ThinkingState` | What does a person need to see to decide whether to keep waiting? |
 | `ConfidenceBar` | What does 72% mean to someone who has to act on it? |
 | `HumanOverride` | When a person corrects the agent, how do they know the correction will stick? |
@@ -83,6 +84,8 @@ Next.js 15 (App Router), React 19, TypeScript strict, Tailwind CSS 4. Fake data 
 ## Credits
 
 The spinner on `ThinkingState` and `ToolCallFeed` draws itself into a check or a warning. That stroke morph is adapted from [morphicons](https://github.com/guillermolg00/morphicons) by [Guillermo](https://guillermolg.com) (MIT): resample the stroke, align it with a closed-form rotation and scale, then interpolate. People who prefer reduced motion get an instant swap.
+
+`GenerativeAnswer` takes the idea of a reply that is an interface, not only words, from [open-intelligent-ui](https://github.com/thesysdev/open-intelligent-ui) (MIT). The component is written here. No code is copied from that project.
 
 ## License
 

@@ -12,6 +12,7 @@ import { FallbackBoundaryDemo } from "./demos/fallback-boundary";
 import { StepErrorDemo } from "./demos/step-error";
 import { HumanOverrideDemo } from "./demos/human-override";
 import { StreamingTextStoppable } from "./demos/streaming-text";
+import { GenerativeAnswerDemo } from "./demos/generative-answer";
 import { ThinkingStateDemo } from "./demos/thinking-state";
 import { RunLogDemo } from "./demos/run-log";
 import { RunHistoryDemo } from "./demos/run-history";
@@ -24,6 +25,7 @@ import { WaitForPersonDemo } from "./demos/wait-for-person";
 
 export const DEMOS: Record<string, () => ReactNode> = {
   "streaming-text": StreamingTextStoppable,
+  "generative-answer": GenerativeAnswerDemo,
   "agent-harness": AgentHarnessDemo,
   "thinking-state": ThinkingStateDemo,
   "run-log": RunLogDemo,

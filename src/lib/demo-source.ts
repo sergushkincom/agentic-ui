@@ -8,6 +8,7 @@ import { join } from "node:path";
  */
 export const DEMO_SOURCE_FILES: Record<string, { file: string; exportName: string }> = {
   "streaming-text": { file: "src/app/components/demos/streaming-text.tsx", exportName: "StreamingTextStoppable" },
+  "generative-answer": { file: "src/app/components/demos/generative-answer.tsx", exportName: "GenerativeAnswerDemo" },
   "agent-harness": { file: "src/app/components/demos/agent-harness.tsx", exportName: "AgentHarnessDemo" },
   "thinking-state": { file: "src/app/components/demos/thinking-state.tsx", exportName: "ThinkingStateDemo" },
   "run-log": { file: "src/app/components/demos/run-log.tsx", exportName: "RunLogDemo" },

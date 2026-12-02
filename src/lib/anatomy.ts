@@ -6,6 +6,7 @@
  * AgentDecisionCard keeps the disclosure, the field list, the reason field and the decision footer as nested regions.
  * WaitForPerson nests the same field list and reason field beside the pause.
  * StepInspector nests InputPane, ParameterPane and OutputPane.
+ * GenerativeAnswer nests the reply, the assembling block, the match table and the approval card.
  */
 
 export type AnatomyNode = {
@@ -16,6 +17,53 @@ export type AnatomyNode = {
 };
 
 export const ANATOMY: Record<string, readonly AnatomyNode[]> = {
+  "generative-answer": [
+    {
+      name: "GenerativeAnswer",
+      answers: "What is the agent saying, and what interface is inside the reply?",
+      children: [
+        { name: "AgentMark", answers: "Who is writing this reply?" },
+        { name: "lead", answers: "What has been said before the interface?" },
+        { name: "onStop", answers: "Can the person stop the reply?" },
+        { name: "status", answers: "Is the reply still arriving, finished, or stopped?" },
+        {
+          name: "AnswerBlock",
+          answers: "Is an interface sitting inside the reply?",
+          children: [
+            { name: "blockState", answers: "Is that interface still a placeholder, or has it filled in?" },
+            {
+              name: "Skeleton",
+              answers: "Where will the interface sit while it assembles?",
+              children: [{ name: "placeholders", answers: "How much of the placeholder is drawn so far?" }],
+            },
+            {
+              name: "MatchTable",
+              answers: "What did the agent compare, row by row?",
+              children: [
+                { name: "caption", answers: "What is this table about?" },
+                { name: "columns", answers: "What does each column mean?" },
+                { name: "rows", answers: "What are the lines being compared?" },
+              ],
+            },
+            {
+              name: "ApprovalCard",
+              answers: "What is the person being asked to confirm?",
+              children: [
+                { name: "title", answers: "What action is proposed?" },
+                { name: "detail", answers: "What happens if they confirm it?" },
+                { name: "facts", answers: "Which figures can they check?" },
+                { name: "onApprove", answers: "Will they let the agent go ahead?" },
+                { name: "onReject", answers: "Will they stop this action?" },
+                { name: "decision", answers: "Have they approved or rejected it?" },
+                { name: "HumanMark", answers: "Who decided?" },
+              ],
+            },
+          ],
+        },
+        { name: "tail", answers: "What does the agent say after the interface?" },
+      ],
+    },
+  ],
   "step-inspector": [
     {
       name: "StepInspector",
