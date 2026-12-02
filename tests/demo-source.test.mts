@@ -10,6 +10,7 @@ const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 
 const MARKER: Record<string, string> = {
   "streaming-text": "<StreamingText",
+  "generative-answer": "<GenerativeAnswer",
   "agent-harness": "<AgentHarness",
   "thinking-state": "<ThinkingState",
   "run-log": "<RunLog",

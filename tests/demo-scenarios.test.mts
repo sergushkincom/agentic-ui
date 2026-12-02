@@ -68,6 +68,21 @@ describe("demo scenario controls", () => {
     assert.match(component, /<StatusMorph glyph=\{glyph\}/);
   });
 
+  it("generative answer streams a match table or an approval card, and skips ahead when motion is reduced", () => {
+    const source = read("src/app/components/demos/generative-answer.tsx");
+    assert.match(source, /<Segmented/);
+    assert.match(source, /value: "table"/);
+    assert.match(source, /value: "approval"/);
+    assert.match(source, /prefers-reduced-motion/);
+    assert.match(source, /requestAnimationFrame/);
+    assert.match(source, /<GenerativeAnswer/);
+    const component = read("src/components/agentic/generative-answer.tsx");
+    assert.match(component, /Approve/);
+    assert.match(component, /Reject/);
+    assert.match(component, /blockState === "skeleton"/);
+    assert.match(component, /open-intelligent-ui/);
+  });
+
   it("human override can show both authorships from a scenario switch", () => {
     const source = read("src/app/components/demos/human-override.tsx");
     assert.match(source, /<Segmented/);

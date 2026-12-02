@@ -64,6 +64,57 @@ export const COMPONENTS: ComponentDoc[] = [
     notBuilt: ["Markdown rendering: bring your own and pass the result as children of your own wrapper.", "Token-level animation or fade-in per word."],
   },
   {
+    slug: "generative-answer",
+    name: "GenerativeAnswer",
+    moment: "while-it-works",
+    file: "generative-answer.tsx",
+    summary: "An agent reply that streams in words, then a table or an approval card assembles from placeholders and fills in.",
+    question: "When the answer is a table or a decision, how do you show it arriving as an interface, not only as text?",
+    decisions: [
+      "The parent owns the stream. The component shows the words so far, and the interface as hidden, a skeleton, or filled in.",
+      "The skeleton is the shape of the table or the card, in grey, and it grows before the data replaces it. People see where the answer will sit.",
+      "Approve and Reject render only after the card has filled in. A button on a placeholder would ask for a decision that is not on screen yet.",
+      "Stopping keeps the words and whatever part of the interface had already assembled, and says how many words arrived.",
+    ],
+    usage: `<GenerativeAnswer
+  lead={lead}
+  tail={tail}
+  status={status}
+  blockState={blockState}
+  block={{
+    kind: "table",
+    caption: "INV-2041 against PO-7718",
+    columns: ["Line", "Invoice", "Order"],
+    rows: [["Hex bolts M8", "200 · €4.20", "200 · €4.20"]],
+  }}
+  placeholders={4}
+  onStop={() => controller.abort()}
+/>`,
+    props: [
+      { name: "lead", type: "string", note: "Words before the interface. The parent owns the stream." },
+      { name: "tail", type: "string", note: "Words after the interface. Empty until they arrive." },
+      { name: "status", type: '"streaming" | "done" | "stopped"', note: "Drives the caret, Stop, and the stopped note." },
+      { name: "blockState", type: '"hidden" | "skeleton" | "ready"', note: "Hidden, then grey placeholders, then the filled interface." },
+      { name: "block", type: "GenerativeBlock", note: "A table (caption, columns, rows) or an approval card (title, detail, facts)." },
+      { name: "placeholders", type: "number", note: "How many placeholder rows are drawn while the interface assembles." },
+      { name: "decision", type: '"approved" | "rejected"', note: "Optional. Set once the person has used the approval card." },
+      { name: "onApprove", type: "() => void", note: "Optional. Approve, once an approval card has filled in." },
+      { name: "onReject", type: "() => void", note: "Optional. Reject, once an approval card has filled in." },
+      { name: "onStop", type: "() => void", note: "Optional. Shows Stop while streaming." },
+      { name: "className", type: "string", note: "Optional. Extra class names on the root." },
+    ],
+    a11y: [
+      "The reply is aria-busy while streaming. A polite live region announces the answer once, when it finishes or when it is stopped, not on every token.",
+      "The caret and the placeholder pulse are decorative. Both stay still when reduced motion is requested. The demo then shows the finished answer immediately.",
+      "The filled table has a caption and column headers. Approve and Reject are buttons. After a decision, focus moves to the receipt.",
+    ],
+    notBuilt: [
+      "A live model. The parent passes the words and the block state. The demo on this site fakes the stream.",
+      "A reason when someone rejects. That belongs on AgentDecisionCard.",
+      "Charts, maps, or other generated layouts. This component draws a table or an approval card.",
+    ],
+  },
+  {
     slug: "thinking-state",
     name: "ThinkingState",
     moment: "while-it-works",

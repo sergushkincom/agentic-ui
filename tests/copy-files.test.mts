@@ -31,6 +31,15 @@ const EXPECTED: Record<string, { files: string[]; packages: string[] }> = {
     ],
     packages: [],
   },
+  "generative-answer": {
+    files: [
+      TOKENS,
+      "src/components/agentic/format.ts",
+      "src/components/agentic/generative-answer.tsx",
+      "src/components/agentic/marks.tsx",
+    ],
+    packages: ["react"],
+  },
   "agent-harness": {
     files: [
       TOKENS,

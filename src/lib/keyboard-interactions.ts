@@ -15,6 +15,11 @@ export const KEYBOARD: Record<string, KeyboardRow[]> = {
     { key: "Space", action: "While Stop is focused, stops the answer and keeps what arrived." },
     { key: "Escape", action: "While Stop is focused, stops the answer and keeps what arrived." },
   ],
+  "generative-answer": [
+    { key: "Enter", action: "Activates Stop while the reply is streaming, or Approve or Reject once the card has filled in." },
+    { key: "Space", action: "Activates Stop while the reply is streaming, or Approve or Reject once the card has filled in." },
+    { key: "Escape", action: "While focus is inside a reply that is still streaming, stops it and keeps what arrived." },
+  ],
   "agent-harness": [
     { key: "None", action: "No keys. The harness is a status, not a control, so it is not in the tab order." },
   ],

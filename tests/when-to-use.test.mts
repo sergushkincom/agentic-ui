@@ -7,6 +7,8 @@ import { WHEN_TO_USE, insteadSentence, whenFor } from "../src/lib/when-to-use.ts
 /** Pairs the docs call out. Each page points at the other. */
 const PAIRS = [
   ["thinking-state", "streaming-text"],
+  ["generative-answer", "streaming-text"],
+  ["generative-answer", "agent-decision-card"],
   ["agent-decision-card", "human-override"],
   ["tool-call-feed", "thinking-state"],
   ["tool-call-feed", "step-inspector"],
@@ -16,7 +18,7 @@ const PAIRS = [
 
 describe("when to use", () => {
   it("covers every component page and no extra slugs", () => {
-    assert.equal(COMPONENTS.length, 20);
+    assert.equal(COMPONENTS.length, 21);
     assert.deepEqual(Object.keys(WHEN_TO_USE).sort(), COMPONENTS.map((component) => component.slug).sort());
   });
 

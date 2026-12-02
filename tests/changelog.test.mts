@@ -139,9 +139,13 @@ describe("New badge window", () => {
         assert.equal(isNewComponent(component.slug, "2026-11-21"), true);
         assert.equal(isNewComponent(component.slug, "2026-12-20"), true);
         assert.equal(isNewComponent(component.slug, "2026-12-21"), false);
-      } else {
+      } else if (componentChangedOn(component.slug)) {
         assert.equal(isNewComponent(component.slug, "2026-11-14"), true);
         assert.equal(isNewComponent(component.slug, "2026-12-10"), true);
+      } else {
+        // Not in the changelog until the pull request that adds it has merged.
+        assert.equal(componentChangedOn(component.slug), null);
+        assert.equal(isNewComponent(component.slug, "2026-12-02"), false);
       }
     }
     assert.equal(isNewComponent("confidence-bar", "2026-12-11"), false);

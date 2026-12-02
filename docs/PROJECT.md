@@ -19,6 +19,7 @@ Docs site for the agentic-ui components. The pages come first. Colour and motion
 - `/r/registry.json` lists every component from `src/lib/registry.ts`.
 - Each component page opens its live preview large, at `/preview/<slug>` or with `?view=full`, for a clean recording. Escape and Close leave it.
 - A decision lists what changes, field by field, before the buttons. Three rows stay visible. Rejecting, or sending a paused run back, asks for a reason. The card keeps what the person said and how the plan changed, and the tool feed shows that turn.
+- GenerativeAnswer streams a reply, then a match table or an approval card assembles from grey placeholders and fills in. Approve and Reject sit on the card. The stream is fake. People who asked for less motion see the finished answer. The idea comes from open-intelligent-ui (MIT).
 
 ## Next
 

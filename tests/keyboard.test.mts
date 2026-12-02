@@ -54,6 +54,7 @@ const KEYS = new Set(["Enter", "Space", "Escape", "Arrow Up", "Arrow Down", "Hom
 /** Keys the demo actually performs. A listed key that is not here is a docs bug. */
 const HANDLED: Record<string, string[]> = {
   "streaming-text": ["Enter", "Space", "Escape"],
+  "generative-answer": ["Enter", "Space", "Escape"],
   "agent-harness": ["None"],
   "thinking-state": ["Enter", "Space"],
   "run-log": ["Enter", "Space", "Arrow Down", "Arrow Up", "Home", "End", "Tab", "Shift + Tab"],
