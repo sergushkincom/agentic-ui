@@ -35,9 +35,16 @@ describe("demo scenario controls", () => {
     assert.match(source, /field: "Date"/);
     assert.match(source, /field: "Recipient"/);
     const component = read("src/components/agentic/agent-decision-card.tsx");
+    assert.match(source, /askReason=/);
+    assert.match(source, /Amount is above your 5,000 limit/);
+    assert.match(source, /New recipient, never paid before/);
+    assert.match(source, /Irreversible: deletes 12 records/);
     assert.match(component, /<Consequences/);
     assert.match(component, /irreversible=\{!d\.reversible\.ok\}/);
     assert.match(component, /<ReasonField/);
+    assert.match(component, /Why I'm asking/);
+    assert.match(component, /ask-reason-in/);
+    assert.match(component, /prefers-reduced-motion/);
     const list = read("src/components/agentic/consequences.tsx");
     assert.match(list, /Show \$\{rest\} more/);
     assert.match(list, /Do this\?/);

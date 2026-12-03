@@ -301,7 +301,7 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
   "agent-decision-card": {
     useWhen: [
       "The agent proposes one action and a person has to approve or reject it. Before the buttons, each field shows what it is now and what it becomes.",
-      "The person should read, in order, what happens, whether it can be undone, how sure the agent is, and why. Evidence and the alternatives it rejected stay folded.",
+      "The person should read, in order, what happens, why a person has to nod, whether it can be undone, how sure the agent is, and why. Details names the rule. Evidence and the alternatives it rejected stay folded.",
       "Rejecting asks for a reason. The card then keeps what the person said and how the agent changed the plan.",
     ],
     instead: [

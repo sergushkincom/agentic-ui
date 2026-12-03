@@ -107,9 +107,9 @@ export const KEYBOARD: Record<string, KeyboardRow[]> = {
     { key: "Escape", action: "Clears the search and shows every step again." },
   ],
   "agent-decision-card": [
-    { key: "Enter", action: "Activates the focused control: Approve, Reject, the evidence disclosure, or Show N more. In the reason field, sends the reason." },
-    { key: "Space", action: "Activates the focused control: Approve, Reject, the evidence disclosure, or Show N more. In the reason field, types a space." },
-    { key: "Escape", action: "While a rejection reason is unsent, closes the field and moves focus back to Reject. The proposal stays open." },
+    { key: "Enter", action: "Activates the focused control: Approve, Reject, Details, the evidence disclosure, or Show N more. In the reason field, sends the reason." },
+    { key: "Space", action: "Activates the focused control: Approve, Reject, Details, the evidence disclosure, or Show N more. In the reason field, types a space." },
+    { key: "Escape", action: "While the rule is open, closes it and moves focus back to Details. While a rejection reason is unsent, closes the field and moves focus back to Reject. The proposal stays open." },
   ],
   "wait-for-person": [
     { key: "Enter", action: "Sends a reply that is not empty. Activates Approve, Send back, or Show N more when that control is focused. In the send-back field, sends the reason." },

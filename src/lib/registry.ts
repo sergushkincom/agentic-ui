@@ -643,10 +643,11 @@ export const COMPONENTS: ComponentDoc[] = [
     name: "AgentDecisionCard",
     moment: "where-you-step-in",
     file: "agent-decision-card.tsx",
-    summary: "A decision the agent proposes and a person signs off.",
+    summary: "A decision the agent proposes and a person signs off, with a line for why it is asking.",
     question: "What does a person need to read, in what order, to approve an agent's action responsibly?",
     decisions: [
-      "Reading order: what happens, can I undo it, how sure is it, why, then what each field becomes.",
+      "Reading order: what happens, why a person has to nod, can I undo it, how sure is it, why the agent thinks this, then what each field becomes.",
+      "The ask line is a rule, so a sure match can still wait. Details opens the rule. The line eases in, and stays still when the person asked for less motion.",
       "\"Can't be undone\" is marked in the risk colour, on the badge and on the field list, because it changes how carefully people read.",
       "Three field rows stay visible. The rest sit behind Show N more. With nothing to compare, the card asks \"Do this?\".",
       "Evidence and the alternatives the agent rejected are there, but folded.",
@@ -660,6 +661,8 @@ export const COMPONENTS: ComponentDoc[] = [
     reasons: ["Amounts match to the cent", "Goods receipt posted on 6 Nov"],
     reversible: { ok: true, until: "13 Nov, 18:00" },
   }}
+  askReason="Amount is above your 5,000 limit"
+  askReasonDetails="Payments above €5,000 wait for you. Your limit is €5,000, and INV-2041 is €12,518.00."
   consequences={[
     { field: "Amount", before: "€12,480.00", after: "€12,518.00" },
     { field: "Date", before: "Not scheduled", after: "14 Nov" },
@@ -672,6 +675,8 @@ export const COMPONENTS: ComponentDoc[] = [
 />`,
     props: [
       { name: "decision", type: "AgentDecision", note: "title, effect, confidence, reasons, evidence, alternatives, reversible." },
+      { name: "askReason", type: "string", note: "Optional. Why a person has to nod, in one short line. decision.reasons is why the agent thinks the action is right." },
+      { name: "askReasonDetails", type: "string | readonly string[]", note: "Optional. The rule that triggered the ask. One line, or a short list. Shown behind Details." },
       { name: "status", type: '"proposed" | "approved" | "rejected"', note: "Replaces the buttons with who decided." },
       { name: "onApprove", type: "() => void", note: "Required." },
       { name: "onReject", type: "(reason: string) => void", note: "Called with what the person wrote. Reject opens the reason field first." },
@@ -682,6 +687,9 @@ export const COMPONENTS: ComponentDoc[] = [
     ],
     a11y: [
       "The outcome is announced through a polite live region.",
+      "Why I'm asking is a heading, and the reason is text under it. Details is a button with aria-expanded and aria-controls. The rule region is named Rule, or Rules.",
+      "Escape while the rule is open closes it and moves focus back to Details. Escape in the rejection field still closes that field.",
+      "The ask line eases in. People who asked for less motion see it in place.",
       "The evidence fold and Show N more are buttons with aria-expanded.",
       "The reason field has a visible label. Reject moves focus into it. Escape closes it and returns focus to Reject.",
       "Before and after are text. The risk colour is not the only signal that an action can't be undone.",
