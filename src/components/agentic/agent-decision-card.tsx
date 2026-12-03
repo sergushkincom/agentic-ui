@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState, type RefObject } from "react";
 import { ConfidenceBar } from "./confidence-bar";
 import { Consequences, ReasonField, type Consequence } from "./consequences";
 import { denialReceipt } from "./format";
@@ -25,6 +25,13 @@ export type AgentDecision = {
 
 export type AgentDecisionCardProps = {
   decision: AgentDecision;
+  /**
+   * Why a person has to nod before this goes ahead. One short line.
+   * `decision.reasons` is why the agent thinks the action is right.
+   */
+  askReason?: string;
+  /** The rule that triggered the ask. One line, or a short list, behind Details. */
+  askReasonDetails?: string | readonly string[];
   status: "proposed" | "approved" | "rejected";
   onApprove: () => void;
   /** Called with what the person wrote. Reject opens the reason field first. */
@@ -40,12 +47,119 @@ export type AgentDecisionCardProps = {
 };
 
 /**
- * A decision the agent proposes and a person signs off. Order of reading: what happens, can I
- * undo it, how sure is it, why, then what each field becomes. Evidence and alternatives are
- * folded. Reject asks for a reason. The card then keeps that reason and the change of plan.
+ * A few pixels, then still. The ease is the one already used for `.preview-in`.
+ * People who asked for less motion see the line in place.
+ */
+const ASK_REASON_CSS = `
+@keyframes ask-reason-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ask-reason-in {
+  animation: ask-reason-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-reason-in {
+    animation: none;
+  }
+}
+`;
+
+function rulesFrom(details: string | readonly string[] | undefined): string[] {
+  if (!details) return [];
+  const list = typeof details === "string" ? [details] : details;
+  return list.map((rule) => rule.trim()).filter((rule) => rule.length > 0);
+}
+
+/**
+ * Why the agent needs a person before it acts. One line, then the rule behind Details.
+ */
+function AskReason({
+  askReason,
+  askReasonDetails,
+  open,
+  onOpenChange,
+  buttonRef,
+}: {
+  askReason: string;
+  askReasonDetails?: string | readonly string[];
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  buttonRef: RefObject<HTMLButtonElement | null>;
+}) {
+  const panelId = useId();
+  const rules = rulesFrom(askReasonDetails);
+  const ruleLabel = rules.length === 1 ? "Rule" : "Rules";
+
+  return (
+    <section
+      key={askReason}
+      className="ask-reason-in flex flex-col gap-1 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--warn-soft)] px-2.5 py-2"
+      style={{ borderLeft: "3px solid var(--warn)" }}
+    >
+      <style href="agentic-ask-reason" precedence="default">
+        {ASK_REASON_CSS}
+      </style>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3">
+        <div className="min-w-0">
+          <h4 className="text-[11px] font-medium text-[var(--fg-muted)]">{"Why I'm asking"}</h4>
+          <p className="text-[13px] leading-snug font-medium">{askReason}</p>
+        </div>
+        {rules.length > 0 && (
+          <button
+            ref={buttonRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => onOpenChange(!open)}
+            className="inline-flex h-7 shrink-0 items-center gap-1 rounded-[var(--radius-sm)] px-1 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)]"
+          >
+            <Chevron open={open} />
+            Details
+          </button>
+        )}
+      </div>
+      {rules.length > 0 && (
+        <div id={panelId} hidden={!open} role="region" aria-label={ruleLabel}>
+          {open && (
+            <div className="ask-reason-in border-t border-[var(--border)] pt-1.5">
+              <p className="mb-1 text-[11px] font-medium text-[var(--fg-muted)]">{ruleLabel}</p>
+              {rules.length === 1 ? (
+                <p className="text-[13px] leading-snug">{rules[0]}</p>
+              ) : (
+                <ul className="flex flex-col gap-1 text-[13px] leading-snug">
+                  {rules.map((rule) => (
+                    <li key={rule} className="flex gap-2">
+                      <span aria-hidden="true" className="mt-[7px] size-1 shrink-0 rounded-[var(--radius-sm)] bg-[var(--warn)]" />
+                      {rule}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/**
+ * A decision the agent proposes and a person signs off. Order of reading: what happens, why a
+ * person has to nod, can I undo it, how sure is it, why the agent thinks this, then what each
+ * field becomes. The rule that triggered the ask sits behind Details. Evidence and alternatives
+ * are folded. Reject asks for a reason. The card then keeps that reason and the change of plan.
  */
 export function AgentDecisionCard({
   decision,
+  askReason,
+  askReasonDetails,
   status,
   onApprove,
   onReject,
@@ -58,9 +172,18 @@ export function AgentDecisionCard({
   const [asking, setAsking] = useState(false);
   const [said, setSaid] = useState<string | undefined>();
   const [seen, setSeen] = useState(status);
+  const [ruleOpen, setRuleOpen] = useState(false);
+  const askLine = askReason?.trim() ?? "";
+  const [seenAsk, setSeenAsk] = useState(askLine);
   const rejectButton = useRef<HTMLButtonElement>(null);
+  const detailsButton = useRef<HTMLButtonElement>(null);
   const d = decision;
   const final = status !== "proposed";
+
+  if (seenAsk !== askLine) {
+    setSeenAsk(askLine);
+    setRuleOpen(false);
+  }
 
   if (seen !== status) {
     setSeen(status);
@@ -82,7 +205,24 @@ export function AgentDecisionCard({
   const showChanges = status === "proposed" || Boolean(consequences?.length);
 
   return (
-    <article className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4">
+    <article
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || event.repeat) return;
+        const inRejectField = event.target instanceof HTMLElement && Boolean(event.target.closest("form"));
+        if (inRejectField) {
+          event.stopPropagation();
+          event.nativeEvent.stopImmediatePropagation();
+          return;
+        }
+        if (!ruleOpen) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.nativeEvent.stopImmediatePropagation();
+        setRuleOpen(false);
+        requestAnimationFrame(() => detailsButton.current?.focus());
+      }}
+      className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-4"
+    >
       <header className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-2">
           <AgentMark label="Agent proposes" />
@@ -100,6 +240,16 @@ export function AgentDecisionCard({
         <h3 className="text-[17px] leading-snug font-semibold">{d.title}</h3>
         <p className="text-[13px] text-[var(--fg-muted)]">{d.effect}</p>
       </header>
+
+      {askLine ? (
+        <AskReason
+          askReason={askLine}
+          askReasonDetails={askReasonDetails}
+          open={ruleOpen}
+          onOpenChange={setRuleOpen}
+          buttonRef={detailsButton}
+        />
+      ) : null}
 
       <ConfidenceBar value={d.confidence} askBelow={d.askBelow} compact />
 

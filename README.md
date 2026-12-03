@@ -46,7 +46,7 @@ RunGraph steps advance one by one, WaitForPerson asks for approval, then RunLog 
 
 Each docs page has a live demo with scenarios, the design decisions, usage, props, accessibility notes and a "Deliberately not built" list.
 
-AgentDecisionCard and the approval mode of WaitForPerson share `Consequences`: what each field is now, what it becomes, three rows, then Show N more. An action that can't be undone uses the risk colour. With nothing to compare, the question is "Do this?". Reject and Send back ask for a reason, and the card keeps what was said. ToolCallFeed shows the revised plan as the next turn.
+AgentDecisionCard and the approval mode of WaitForPerson share `Consequences`: what each field is now, what it becomes, three rows, then Show N more. An action that can't be undone uses the risk colour. With nothing to compare, the question is "Do this?". Reject and Send back ask for a reason, and the card keeps what was said. ToolCallFeed shows the revised plan as the next turn. AgentDecisionCard can also say why it is asking, in one line, with the rule behind Details.
 
 ## Use them
 

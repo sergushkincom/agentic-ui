@@ -213,6 +213,8 @@ const PREVIEWS: Record<string, React.ReactNode> = {
           reasons: ["All three lines match the order"],
           reversible: { ok: true, until: "13 Nov, 18:00" },
         }}
+        askReason="Amount is above your 5,000 limit"
+        askReasonDetails="Payments above €5,000 wait for you. INV-2041 is €12,518.00."
         consequences={[
           { field: "Amount", before: "€12,480.00", after: "€12,518.00" },
           { field: "Date", before: "Not scheduled", after: "14 Nov" },

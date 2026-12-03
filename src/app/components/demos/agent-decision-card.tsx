@@ -25,6 +25,21 @@ const CLOSE_CHANGES: Consequence[] = [
   { field: "Matching", before: "INV-2041 can be added", after: "No new invoices" },
 ];
 
+const ASKS: Record<"pay" | "close" | "ask", { askReason: string; askReasonDetails: string | readonly string[] }> = {
+  pay: {
+    askReason: "Amount is above your 5,000 limit",
+    askReasonDetails: "Payments above €5,000 wait for you. Your limit is €5,000, and INV-2041 is €12,518.00.",
+  },
+  close: {
+    askReason: "Irreversible: deletes 12 records",
+    askReasonDetails: ["Closing PO-7718 deletes 12 open match rows.", "A closed order cannot be reopened."],
+  },
+  ask: {
+    askReason: "New recipient, never paid before",
+    askReasonDetails: "Pell Rivets has no earlier payment on this account. A first payment waits for you.",
+  },
+};
+
 const DECISIONS: Record<"pay" | "close" | "ask", AgentDecision> = {
   pay: {
     title: "Pay INV-2041 against PO-7718",
@@ -45,7 +60,7 @@ const DECISIONS: Record<"pay" | "close" | "ask", AgentDecision> = {
   },
   close: {
     title: "Close PO-7718",
-    effect: "Marks the order complete. No more invoices can be booked against it.",
+    effect: "Marks the order complete and deletes 12 open match rows. No more invoices can be booked against it.",
     confidence: 0.74,
     askBelow: 0.7,
     reasons: ["All ordered lines are received and invoiced", "No open returns for this order"],
@@ -57,11 +72,17 @@ const DECISIONS: Record<"pay" | "close" | "ask", AgentDecision> = {
     reversible: { ok: false },
   },
   ask: {
-    title: "Pay INV-2041 against PO-7718",
-    effect: "Schedules €12,518.00 to Acme Fasteners on 14 Nov.",
-    confidence: 0.91,
-    reasons: ["All three lines match the order on quantity and price", "Goods receipt GR-5530 was posted on 6 Nov"],
-    reversible: { ok: true, until: "13 Nov, 18:00" },
+    title: "Pay INV-2190 to Pell Rivets",
+    effect: "Schedules €860.00 to Pell Rivets on 18 Nov. This account has never paid them.",
+    confidence: 0.88,
+    reasons: ["The invoice matches PO-7802 on quantity and price", "No earlier payment to this supplier on the account"],
+    evidence: [
+      { label: "Invoice", value: "€860.00" },
+      { label: "Earlier payments", value: "None" },
+      { label: "Supplier since", value: "2 Dec 2026" },
+    ],
+    alternatives: [{ label: "Pay Acme Fasteners instead", whyNot: "the invoice is not from them" }],
+    reversible: { ok: true, until: "17 Nov, 18:00" },
   },
 };
 
@@ -89,9 +110,9 @@ export function AgentDecisionCardDemo() {
             setReason(undefined);
           }}
           options={[
-            { value: "pay", label: "Can be undone" },
-            { value: "close", label: "Can't be undone" },
-            { value: "ask", label: "No comparison" },
+            { value: "pay", label: "Over 5,000" },
+            { value: "close", label: "Deletes 12" },
+            { value: "ask", label: "New recipient" },
           ]}
         />
         {status !== "proposed" && (
@@ -110,6 +131,8 @@ export function AgentDecisionCardDemo() {
       <AgentDecisionCard
         key={scenario}
         decision={DECISIONS[scenario]}
+        askReason={ASKS[scenario].askReason}
+        askReasonDetails={ASKS[scenario].askReasonDetails}
         consequences={CHANGES[scenario]}
         status={status}
         reason={reason}

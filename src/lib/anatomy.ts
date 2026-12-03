@@ -3,7 +3,7 @@
  * a function, a rendered mark, or a field. Children are drawn inside their parent.
  * ToolCallFeed nests Row, and Row's status icon nests StatusMorph, matching the source.
  * RunGraph nests the phase pill, each RunNode, the edge between them, and AddStep.
- * AgentDecisionCard keeps the disclosure, the field list, the reason field and the decision footer as nested regions.
+ * AgentDecisionCard keeps the ask line, the disclosure, the field list, the reason field and the decision footer as nested regions.
  * WaitForPerson nests the same field list and reason field beside the pause.
  * StepInspector nests InputPane, ParameterPane and OutputPane.
  * GenerativeAnswer nests the reply, the assembling block, the match table and the approval card.
@@ -253,6 +253,14 @@ export const ANATOMY: Record<string, readonly AnatomyNode[]> = {
         { name: "reversible", answers: "Can this be undone, and until when?" },
         { name: "title", answers: "What action is proposed?" },
         { name: "effect", answers: "What changes in the world if it goes ahead?" },
+        {
+          name: "AskReason",
+          answers: "Why does the agent need a person before it acts?",
+          children: [
+            { name: "askReason", answers: "What is the short reason for the nod?" },
+            { name: "askReasonDetails", answers: "Which rule triggered the ask?" },
+          ],
+        },
         { name: "ConfidenceBar", answers: "How sure is the agent?" },
         { name: "reasons", answers: "Why does the agent think this?" },
         {
