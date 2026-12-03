@@ -108,7 +108,7 @@ function AskReason({
       </style>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3">
         <div className="min-w-0">
-          <h4 className="text-[11px] font-medium text-[var(--fg-muted)]">{"Why I'm asking"}</h4>
+          <h4 className="text-[11px] font-medium text-[var(--fg)]">{"Why I'm asking"}</h4>
           <p className="text-[13px] leading-snug font-medium">{askReason}</p>
         </div>
         {rules.length > 0 && (
@@ -118,7 +118,7 @@ function AskReason({
             aria-expanded={open}
             aria-controls={panelId}
             onClick={() => onOpenChange(!open)}
-            className="inline-flex h-7 shrink-0 items-center gap-1 rounded-[var(--radius-sm)] px-1 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)]"
+            className="inline-flex h-7 shrink-0 items-center gap-1 rounded-[var(--radius-sm)] px-1 text-xs font-medium text-[var(--fg)]"
           >
             <Chevron open={open} />
             Details
@@ -129,7 +129,7 @@ function AskReason({
         <div id={panelId} hidden={!open} role="region" aria-label={ruleLabel}>
           {open && (
             <div className="ask-reason-in border-t border-[var(--border)] pt-1.5">
-              <p className="mb-1 text-[11px] font-medium text-[var(--fg-muted)]">{ruleLabel}</p>
+              <p className="mb-1 text-[11px] font-medium text-[var(--fg)]">{ruleLabel}</p>
               {rules.length === 1 ? (
                 <p className="text-[13px] leading-snug">{rules[0]}</p>
               ) : (
