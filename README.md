@@ -58,6 +58,10 @@ npx shadcn add https://agentic-ui-docs.vercel.app/r/confidence-bar.json
 
 That adds ConfidenceBar. Each component page on the docs site has the command for that component. The registry index is [https://agentic-ui-docs.vercel.app/r/registry.json](https://agentic-ui-docs.vercel.app/r/registry.json). Then import the tokens next to Tailwind (`@import "./tokens.css";`) and use `import { ConfidenceBar } from "@/components/agentic"`. Needs React 19 and Tailwind CSS 4. Components read colours from CSS variables in `tokens.css` (light and dark), so restyling is overriding tokens. Authorship has its own pair of tokens: `--agent` for what the agent wrote, `--human` for what a person changed.
 
+### In a React Flow canvas
+
+When a run branches, use the components as custom nodes in [React Flow](https://reactflow.dev) (`@xyflow/react`, MIT). The example at [/examples/react-flow](https://agentic-ui-docs.vercel.app/examples/react-flow) renders each step as a `RunNode`, puts a `ConfidenceBar` under the match, labels each edge with how many items moved, and stops the run at a person before payment. The components do not depend on React Flow. Only the example installs it. Source: `src/app/examples/react-flow/flow-run.tsx`, scripted frames in `src/lib/flow-run.ts`.
+
 ## Run the docs site
 
 ```bash
@@ -77,6 +81,7 @@ Next.js 15 (App Router), React 19, TypeScript strict, Tailwind CSS 4. Fake data 
 - `src/lib/registry.ts` — every docs page, and `/r/registry.json`, renders from this list.
 - `src/app/components/demos.tsx` — the live demos.
 - `src/app/r/[name]/route.ts` — one component's shadcn registry item.
+- `src/app/examples/` — composed runs: `agent-run` (one linear run) and `react-flow` (the same run as a branching graph in React Flow).
 - `COMPONENTS.md` — the component list.
 - `AGENTS.md` — how to add a component.
 - `docs/PROJECT.md` — what this site is for, and what is next.
