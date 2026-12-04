@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import { llmsTxt } from "../src/lib/llms.ts";
 import { COMPONENTS } from "../src/lib/registry.ts";
 import { SITE_ORIGIN } from "../src/lib/site.ts";
-import { AGENT_RUN_DESCRIPTION, sitePages } from "../src/lib/site-pages.ts";
+import { AGENT_RUN_DESCRIPTION, FLOW_RUN_DESCRIPTION, sitePages } from "../src/lib/site-pages.ts";
 
 const read = (rel: string) => readFileSync(join(process.cwd(), rel), "utf8");
 
@@ -34,5 +34,10 @@ describe("llms.txt", () => {
   it("keeps the agent run description in step with its page", () => {
     const page = read("src/app/examples/agent-run/page.tsx");
     assert.ok(page.includes(AGENT_RUN_DESCRIPTION));
+  });
+
+  it("keeps the React Flow description in step with its page", () => {
+    const page = read("src/app/examples/react-flow/page.tsx");
+    assert.ok(page.includes(FLOW_RUN_DESCRIPTION));
   });
 });

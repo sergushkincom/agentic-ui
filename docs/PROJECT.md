@@ -21,6 +21,7 @@ Docs site for the agentic-ui components. The pages come first. Colour and motion
 - A decision lists what changes, field by field, before the buttons. Three rows stay visible. Rejecting, or sending a paused run back, asks for a reason. The card keeps what the person said and how the plan changed, and the tool feed shows that turn.
 - GenerativeAnswer streams a reply, then a match table or an approval card assembles from grey placeholders and fills in. Approve and Reject sit on the card. The stream is fake. People who asked for less motion see the finished answer. The idea comes from open-intelligent-ui (MIT).
 - AgentDecisionCard says why it needs a person, in one line: a limit, a new recipient, or an action that deletes records. Details opens the rule. The line eases in, and stays still when the person asked for less motion.
+- `/examples/react-flow` puts RunNode and ConfidenceBar into React Flow as custom nodes. Two lookups run side by side, the match waits for both, each edge says how many items moved, and the run stops until a person confirms the cost centre. React Flow is a dependency of the docs site only, not of the components.
 
 ## Next
 
@@ -31,5 +32,6 @@ Docs site for the agentic-ui components. The pages come first. Colour and motion
 
 - One docs site. New platforms land here when they exist. They are not a separate catalog.
 - React 19 and Tailwind CSS 4. The components are source you copy, through the shadcn registry, not an npm package.
+- Third-party canvases, such as React Flow, appear only in examples. A component never imports them.
 - The scenario on every page is fake: an agent matching a supplier invoice to a purchase order. No backend, no model calls.
 - Badges stay small and monochrome. A platform that is not ready is muted text, and it is not a link.

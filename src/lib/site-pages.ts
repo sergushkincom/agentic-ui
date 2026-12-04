@@ -18,8 +18,12 @@ export function componentsIndexDescription(): string {
 export const AGENT_RUN_DESCRIPTION =
   "One composed example: an agent matches a supplier invoice, asks you to confirm a low-confidence field, and waits for approval. A second path shows the run failing.";
 
+/** The React Flow example's metadata description. */
+export const FLOW_RUN_DESCRIPTION =
+  "The same invoice run as a branching graph in React Flow: RunNode and ConfidenceBar as custom nodes, item counts on the edges, and a person in the path before payment.";
+
 /**
- * Pages a person can open. Home, why, the components index, each component, the composed run, then the changelog.
+ * Pages a person can open. Home, why, the components index, each component, the two composed runs, then the changelog.
  * Order matches the way the site is read.
  */
 export function sitePages(): SitePage[] {
@@ -33,6 +37,7 @@ export function sitePages(): SitePage[] {
       description: component.summary,
     })),
     { title: "One agent run", path: "/examples/agent-run", description: AGENT_RUN_DESCRIPTION },
+    { title: "Agent run in React Flow", path: "/examples/react-flow", description: FLOW_RUN_DESCRIPTION },
     { title: CHANGELOG_TITLE, path: "/changelog", description: CHANGELOG_DESCRIPTION },
   ];
 }

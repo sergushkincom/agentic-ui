@@ -261,3 +261,66 @@ html[data-expanded-preview] footer {
     animation: none;
   }
 }
+
+/* React Flow example (/examples/react-flow). Handles and controls take the site tokens. */
+/* RunNode already draws its output port, so the handles only anchor the edges. */
+.aui-flow .aui-flow-handle {
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+}
+.aui-flow .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.aui-flow .react-flow__controls-button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+}
+.aui-flow .react-flow__controls-button:hover {
+  background: var(--surface-2);
+}
+.aui-flow .react-flow__controls-button svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.aui-flow .react-flow__minimap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.aui-flow .react-flow__attribution {
+  background: transparent;
+  color: var(--fg-muted);
+}
+.aui-flow .react-flow__attribution a {
+  color: inherit;
+}
+.aui-flow .react-flow__node:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-lg);
+}
+.aui-flow-live {
+  animation: aui-flow-dash 0.8s linear infinite;
+}
+@keyframes aui-flow-dash {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aui-flow-live {
+    animation: none;
+  }
+}
