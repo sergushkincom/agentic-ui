@@ -10,7 +10,7 @@ Docs site for the agentic-ui components. The pages come first. Colour and motion
 
 ## Done
 
-- Home, from the large breakpoint up: a live card with confidence and an override. The bar settles short of the line where the agent asks you. Light and dark use the same tokens. Below that width the first screen is text. Motion stays still when the person asked for less of it. (#15)
+- Home: a live card with confidence and an override, in the first screen from phone width up. Below the large breakpoint it stacks under the title and the actions. From the large breakpoint it sits beside the title. The bar settles short of the line where the agent asks you. Light and dark use the same tokens. Motion stays still when the person asked for less of it. (#15)
 - The second action on the home hero is "See an agent run". It opens the agent-run example. (#15)
 - The line above the home title is the colour legend: `agent` and `you`, the same marks as the components. (#10)
 - The header carries the handoff mark: a violet star for the agent and a blue dot for the person. The tab icon follows light and dark. At 16 px it is the star alone. (#6)

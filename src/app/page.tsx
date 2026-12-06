@@ -36,9 +36,9 @@ const PRINCIPLES = [
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-14 px-4 py-12 sm:py-16">
-      <section className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:gap-12">
-        <div className="flex max-w-2xl flex-col gap-5">
+    <main className="mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-14 px-4 pt-5 pb-12 sm:py-16">
+      <section className="grid items-start gap-4 sm:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:gap-12">
+        <div className="flex max-w-2xl flex-col gap-4 sm:gap-5">
           <HeroLegend />
           <h1 className="site-display">
             Components for products where an agent does part of the work.
