@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test.describe("home hero", () => {
   test("shows the legend, the run link, and a live handoff card", async ({ page }) => {
@@ -74,13 +74,75 @@ test.describe("home hero", () => {
     }).toBe(true);
   });
 
-  test("drops the card below the large breakpoint and keeps the legend and link", async ({ page }) => {
-    await page.setViewportSize({ width: 1023, height: 800 });
+  test("stacks the card in the first viewport below the large breakpoint", async ({ page }) => {
+    for (const width of [390, 768]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+
+      const card = page.getByRole("complementary", { name: "Live example of confidence and override" });
+      const title = page.getByRole("heading", { level: 1 });
+      const footer = page.locator("#site-frame > footer");
+      await expect(card.getByText("Not sure, asks you")).toBeVisible();
+      await settleHero(page);
+      await expect(card.getByText("Asks you below 70%")).toBeVisible();
+      await expect(card.getByRole("button", { name: "Change" })).toBeVisible();
+      await expect(page.getByRole("list", { name: "Colour legend" })).toBeVisible();
+      await expect(page.getByRole("link", { name: "See an agent run" })).toHaveAttribute("href", "/examples/agent-run");
+
+      const cardBox = await card.boundingBox();
+      const titleBox = await title.boundingBox();
+      const footerBox = await footer.boundingBox();
+      expect(cardBox).toBeTruthy();
+      expect(titleBox).toBeTruthy();
+      expect(footerBox).toBeTruthy();
+      expect(cardBox!.y).toBeGreaterThan(titleBox!.y + titleBox!.height);
+      expect(cardBox!.x).toBeLessThan(titleBox!.x + 24);
+      expect(cardBox!.y + cardBox!.height).toBeLessThanOrEqual(footerBox!.y + 1);
+
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    }
+
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const card = page.getByRole("complementary", { name: "Live example of confidence and override" });
+    await card.getByRole("button", { name: "Change" }).click();
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+    await card.getByLabel("Cost centre").fill("4200 · Assembly");
+    await card.getByRole("button", { name: "Save" }).click();
+    await expect(card.getByText("Changed by you")).toBeVisible();
+    await expect(card.getByText("Agent had")).toBeVisible();
+    await expect(card.getByText("4100 · Production")).toBeVisible();
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+  });
+
+  test("keeps the card beside the title from the large breakpoint", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
-    await expect(page.locator("aside")).toBeHidden();
-    await expect(page.getByRole("list", { name: "Colour legend" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "See an agent run" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const card = page.getByRole("complementary", { name: "Live example of confidence and override" });
+    const title = page.getByRole("heading", { level: 1 });
+    await expect(card).toBeVisible();
+    await settleHero(page);
+    await expect(page.getByRole("link", { name: "See an agent run" })).toHaveAttribute("href", "/examples/agent-run");
+
+    const cardBox = await card.boundingBox();
+    const titleBox = await title.boundingBox();
+    expect(cardBox).toBeTruthy();
+    expect(titleBox).toBeTruthy();
+    expect(cardBox!.x).toBeGreaterThan(titleBox!.x + titleBox!.width - 8);
+    expect(cardBox!.y).toBeLessThan(titleBox!.y);
+
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
   });
 });
+
+async function settleHero(page: Page) {
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator(".aui-hero-in").evaluate(async (el) => {
+    await Promise.all(el.getAnimations().map((animation) => animation.finished));
+  });
+}
+
+async function horizontalOverflow(page: Page) {
+  return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+}
