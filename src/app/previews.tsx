@@ -12,6 +12,7 @@ import {
   StepError,
   StepInspector,
   HumanOverride,
+  InterruptAnswer,
   StreamingText,
   GenerativeAnswer,
   ThinkingState,
@@ -164,6 +165,22 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       onUseLive={noop}
       onSupplyMock={noop}
     />
+  ),
+  "interrupt-answer": (
+    <div className="origin-top-left scale-[0.9] w-[111%]">
+      <InterruptAnswer
+        spans={[
+          { kind: "kept", text: "The lines on INV-2041 agree. " },
+          { kind: "dropped", text: "Pay it in full, with the €38 fee." },
+          { kind: "steer", text: "Hold the delivery fee" },
+          { kind: "next", text: "I'll pay the lines and leave that fee unpaid." },
+        ]}
+        phase="done"
+        draft=""
+        onDraftChange={noop}
+        onSteer={noop}
+      />
+    </div>
   ),
   "human-override": (
     <HumanOverride label="Cost centre" agentValue="4100 · Production" value="4200 · Assembly" source="human" onChange={noop} />

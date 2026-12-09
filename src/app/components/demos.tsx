@@ -11,6 +11,7 @@ import { StepInspectorDemo } from "./demos/step-inspector";
 import { FallbackBoundaryDemo } from "./demos/fallback-boundary";
 import { StepErrorDemo } from "./demos/step-error";
 import { HumanOverrideDemo } from "./demos/human-override";
+import { InterruptAnswerDemo } from "./demos/interrupt-answer";
 import { StreamingTextStoppable } from "./demos/streaming-text";
 import { GenerativeAnswerDemo } from "./demos/generative-answer";
 import { ThinkingStateDemo } from "./demos/thinking-state";
@@ -35,6 +36,7 @@ export const DEMOS: Record<string, () => ReactNode> = {
   "step-inspector": StepInspectorDemo,
   "expression-field": ExpressionFieldDemo,
   "pinned-output": PinnedOutputDemo,
+  "interrupt-answer": InterruptAnswerDemo,
   "human-override": HumanOverrideDemo,
   "tool-call-feed": ToolCallFeedDemo,
   "run-node": RunNodeDemo,

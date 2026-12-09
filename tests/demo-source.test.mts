@@ -20,6 +20,7 @@ const MARKER: Record<string, string> = {
   "step-inspector": "<StepInspector",
   "expression-field": "<ExpressionField",
   "pinned-output": "<PinnedOutput",
+  "interrupt-answer": "<InterruptAnswer",
   "human-override": "<HumanOverride",
   "tool-call-feed": "<ToolCallFeed",
   "run-node": "<RunNode",

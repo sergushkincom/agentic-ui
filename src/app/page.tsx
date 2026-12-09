@@ -6,7 +6,7 @@ import { HeroHandoff } from "@/components/site/hero-handoff";
 import { HeroLegend } from "@/components/site/hero-legend";
 import { Preview } from "./previews";
 
-const TOP_ALIGNED = new Set(["agent-decision-card", "agent-harness", "wait-for-person", "connection-picker", "step-inspector", "generative-answer"]);
+const TOP_ALIGNED = new Set(["agent-decision-card", "agent-harness", "wait-for-person", "connection-picker", "step-inspector", "generative-answer", "interrupt-answer"]);
 
 function ComponentCard({ component }: { component: ComponentDoc }) {
   const align = TOP_ALIGNED.has(component.slug) ? "items-start" : "items-center";

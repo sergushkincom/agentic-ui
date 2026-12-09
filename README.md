@@ -23,6 +23,7 @@ RunGraph steps advance one by one, WaitForPerson asks for approval, then RunLog 
 | Component | The design question |
 |---|---|
 | `StreamingText` | How do you show an answer that is still being written, without making people read a moving target? |
+| `InterruptAnswer` | How does a person steer an answer while it is still being written? |
 | `GenerativeAnswer` | When the answer is a table or a decision, how do you show it arriving as an interface, not only as text? |
 | `ThinkingState` | What does a person need to see to decide whether to keep waiting? |
 | `ConfidenceBar` | What does 72% mean to someone who has to act on it? |
@@ -45,6 +46,8 @@ RunGraph steps advance one by one, WaitForPerson asks for approval, then RunLog 
 | `StepError` | When one step fails, what exactly was wrong with the data? |
 
 Each docs page has a live demo with scenarios, the design decisions, usage, props, accessibility notes and a "Deliberately not built" list.
+
+InterruptAnswer is for steering that answer while it is still being written. The correction sits in the sentence, the dropped words stay struck, and the ending is rewritten.
 
 AgentDecisionCard and the approval mode of WaitForPerson share `Consequences`: what each field is now, what it becomes, three rows, then Show N more. An action that can't be undone uses the risk colour. With nothing to compare, the question is "Do this?". Reject and Send back ask for a reason, and the card keeps what was said. ToolCallFeed shows the revised plan as the next turn. AgentDecisionCard can also say why it is asking, in one line, with the rule behind Details.
 
@@ -91,6 +94,8 @@ Next.js 15 (App Router), React 19, TypeScript strict, Tailwind CSS 4. Fake data 
 The spinner on `ThinkingState` and `ToolCallFeed` draws itself into a check or a warning. That stroke morph is adapted from [morphicons](https://github.com/guillermolg00/morphicons) by [Guillermo](https://guillermolg.com) (MIT): resample the stroke, align it with a closed-form rotation and scale, then interpolate. People who prefer reduced motion get an instant swap.
 
 `GenerativeAnswer` takes the idea of a reply that is an interface, not only words, from [open-intelligent-ui](https://github.com/thesysdev/open-intelligent-ui) (MIT). The component is written here. No code is copied from that project.
+
+`InterruptAnswer` takes the idea of steering an agent while it is still answering from [pop-agent](https://github.com/duzhenxun/pop-agent) (MIT). The component is written here. No code is copied from that project.
 
 ## License
 

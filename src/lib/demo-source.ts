@@ -18,6 +18,7 @@ export const DEMO_SOURCE_FILES: Record<string, { file: string; exportName: strin
   "step-inspector": { file: "src/app/components/demos/step-inspector.tsx", exportName: "StepInspectorDemo" },
   "expression-field": { file: "src/app/components/demos/expression-field.tsx", exportName: "ExpressionFieldDemo" },
   "pinned-output": { file: "src/app/components/demos/pinned-output.tsx", exportName: "PinnedOutputDemo" },
+  "interrupt-answer": { file: "src/app/components/demos/interrupt-answer.tsx", exportName: "InterruptAnswerDemo" },
   "human-override": { file: "src/app/components/demos/human-override.tsx", exportName: "HumanOverrideDemo" },
   "tool-call-feed": { file: "src/app/components/demos/tool-call-feed.tsx", exportName: "ToolCallFeedDemo" },
   "run-node": { file: "src/app/components/demos/run-node.tsx", exportName: "RunNodeDemo" },

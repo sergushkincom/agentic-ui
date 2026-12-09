@@ -75,6 +75,21 @@ describe("demo scenario controls", () => {
     assert.match(component, /<StatusMorph glyph=\{glyph\}/);
   });
 
+  it("interrupt answer can be steered while it streams, and applies the correction at once when motion is reduced", () => {
+    const source = read("src/app/components/demos/interrupt-answer.tsx");
+    assert.match(source, /<Segmented/);
+    for (const scene of ["streaming", "steered", "written"]) {
+      assert.match(source, new RegExp(`value: "${scene}"`), scene);
+    }
+    assert.match(source, /Hold the delivery fee/);
+    assert.match(source, /Pay on 20 November/);
+    assert.match(source, /prefers-reduced-motion/);
+    const component = read("src/components/agentic/interrupt-answer.tsx");
+    assert.match(component, /<del className="aui-dropped">/);
+    assert.match(component, /Steer this answer/);
+    assert.match(component, /You steered:/);
+  });
+
   it("generative answer streams a match table or an approval card, and skips ahead when motion is reduced", () => {
     const source = read("src/app/components/demos/generative-answer.tsx");
     assert.match(source, /<Segmented/);

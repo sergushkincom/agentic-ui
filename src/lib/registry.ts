@@ -177,6 +177,55 @@ export const COMPONENTS: ComponentDoc[] = [
     notBuilt: ["Calibration. The component shows a number; making the number honest is the model team's job."],
   },
   {
+    slug: "interrupt-answer",
+    name: "InterruptAnswer",
+    moment: "where-you-step-in",
+    file: "interrupt-answer.tsx",
+    summary: "A streaming answer a person can steer mid-sentence. The stream holds, their note sits in the text, and the dropped words stay struck.",
+    question: "How does a person steer an answer while it is still being written?",
+    decisions: [
+      "The parent owns the stream. The component shows the spans, the phase, and the field.",
+      "A correction is a chip in the sentence, in the person's colour, so authorship stays visible inside the answer.",
+      "Words the answer drops stay on screen, struck and faded. A steer removes them from what stands, and does not pretend they were never written.",
+      "The field is there only while the answer is still being written. Sending holds the stream, then the rewritten ending arrives.",
+      "People who asked for less motion see that change at once. The demo pauses the answer, ready to steer, instead of typing it out.",
+    ],
+    usage: `<InterruptAnswer
+  spans={spans}
+  phase={phase}
+  draft={draft}
+  onDraftChange={setDraft}
+  onSteer={send}
+  suggestions={[
+    { id: "fee", label: "Hold the delivery fee" },
+    { id: "date", label: "Pay on 20 November" },
+  ]}
+  onSuggest={sendSuggestion}
+/>`,
+    props: [
+      { name: "spans", type: "InterruptSpan[]", note: "Pieces in reading order. kept stands, dropped is struck, steer is the chip, next is the rewritten ending." },
+      { name: "phase", type: '"streaming" | "holding" | "continuing" | "done"', note: "Writing, holding for a steer, rewriting, or finished." },
+      { name: "draft", type: "string", note: "Correction draft. The field is shown only while streaming." },
+      { name: "onDraftChange", type: "(value: string) => void", note: "Updates the draft. Escape clears it." },
+      { name: "onSteer", type: "() => void", note: "Sends the draft. The parent holds the stream and rewrites the ending." },
+      { name: "suggestions", type: "InterruptSuggestion[]", note: "Optional. Corrections the person can send in one press." },
+      { name: "onSuggest", type: "(id: string) => void", note: "Optional. Sends the suggestion with that id." },
+      { name: "focusReceipt", type: "boolean", note: "Optional. Move focus to the receipt after a correction is sent." },
+      { name: "className", type: "string", note: "Optional. Extra class names on the root." },
+    ],
+    a11y: [
+      "aria-busy while the answer is streaming, holding, or rewriting. A polite live region announces the standing answer once, when it finishes, including the correction and any words that were dropped.",
+      "The caret, the fade on dropped words, and the chip's entrance are decorative. They stay still when reduced motion is requested. The demo then pauses the answer, ready to steer, and applies a correction at once.",
+      "The field has a visible label. Enter sends. Escape clears an unsent correction. After a correction is sent, focus moves to the receipt.",
+      "Struck words are a deletion, not only a lighter colour. The chip says the correction came from you.",
+    ],
+    notBuilt: [
+      "A live model. The parent passes the spans. The demo on this site fakes the stream.",
+      "Several corrections in one answer. One steer, then the ending is rewritten.",
+      "Editing the chip after it is sent. That would be a new steer, and this component takes one.",
+    ],
+  },
+  {
     slug: "human-override",
     name: "HumanOverride",
     moment: "where-you-step-in",

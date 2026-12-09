@@ -19,8 +19,10 @@ export const TOKEN_IMPORT = `@import "tailwindcss";\n@import "./tokens.css";`;
 
 const MOTION_LABEL: Record<string, string> = {
   "aui-caret": "caret",
-  "aui-spin": "spinner",
+  "aui-dropped": "dropped words",
   "aui-pulse": "pulse",
+  "aui-spin": "spinner",
+  "aui-steer": "steer chip",
 };
 
 /** Present in a fresh Next.js app. Listed, but not an extra install. */

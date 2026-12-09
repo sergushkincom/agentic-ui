@@ -7,6 +7,7 @@
  * WaitForPerson nests the same field list and reason field beside the pause.
  * StepInspector nests InputPane, ParameterPane and OutputPane.
  * GenerativeAnswer nests the reply, the assembling block, the match table and the approval card.
+ * InterruptAnswer nests the phase note, the answer body (dropped words and the steer chip) and the steer field.
  */
 
 export type AnatomyNode = {
@@ -61,6 +62,40 @@ export const ANATOMY: Record<string, readonly AnatomyNode[]> = {
           ],
         },
         { name: "tail", answers: "What does the agent say after the interface?" },
+      ],
+    },
+  ],
+  "interrupt-answer": [
+    {
+      name: "InterruptAnswer",
+      answers: "Where can a person steer an answer that is still being written?",
+      children: [
+        { name: "AgentMark", answers: "Who is writing this answer?" },
+        { name: "phase", answers: "Is the answer writing, holding, rewriting, or finished?" },
+        {
+          name: "PhaseNote",
+          answers: "Is the stream holding, rewriting, or already steered?",
+          children: [{ name: "HumanMark", answers: "Who steered this answer?" }],
+        },
+        {
+          name: "AnswerBody",
+          answers: "What stands, what was dropped, and what comes next?",
+          children: [
+            { name: "spans", answers: "Which pieces make up the answer?" },
+            { name: "DroppedWords", answers: "Which words did the answer drop?" },
+            { name: "SteerChip", answers: "What did the person send into the sentence?" },
+          ],
+        },
+        {
+          name: "SteerField",
+          answers: "How does the person send a correction while the answer is still arriving?",
+          children: [
+            { name: "draft", answers: "What have they typed?" },
+            { name: "onSteer", answers: "Will they send it?" },
+            { name: "suggestions", answers: "Is there a correction they can send in one press?" },
+            { name: "onSuggest", answers: "Which suggestion did they send?" },
+          ],
+        },
       ],
     },
   ],

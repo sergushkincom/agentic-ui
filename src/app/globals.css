@@ -83,7 +83,8 @@ summary {
   scroll-margin-bottom: calc(var(--footer-h) + 0.75rem);
 }
 
-/* Caret while text streams in. Steady, not blinking, when the person asked for less motion. */
+/* Caret while text streams in. Steady, not blinking, when the person asked for less motion.
+   Dropped words fade into a strike. The steer chip settles in. Both stay still when motion is reduced. */
 @keyframes aui-blink {
   50% {
     opacity: 0;
@@ -91,6 +92,37 @@ summary {
 }
 .aui-caret {
   animation: aui-blink 1s steps(1) infinite;
+}
+
+@keyframes aui-drop {
+  from {
+    color: var(--fg);
+  }
+  to {
+    color: var(--fg-muted);
+  }
+}
+.aui-dropped {
+  color: var(--fg-muted);
+  text-decoration-line: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--fg-muted);
+  text-decoration-skip-ink: none;
+  animation: aui-drop 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes aui-steer {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.aui-steer {
+  animation: aui-steer 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes aui-spin {
@@ -114,7 +146,9 @@ summary {
 @media (prefers-reduced-motion: reduce) {
   .aui-caret,
   .aui-spin,
-  .aui-pulse {
+  .aui-pulse,
+  .aui-dropped,
+  .aui-steer {
     animation: none;
   }
 }
