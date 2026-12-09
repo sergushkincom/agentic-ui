@@ -76,6 +76,11 @@ export const KEYBOARD: Record<string, KeyboardRow[]> = {
     { key: "Space", action: "Activates the focused button. In the mock field, types a space." },
     { key: "Escape", action: "While supplying a mock, cancels and moves focus back to Supply mock." },
   ],
+  "interrupt-answer": [
+    { key: "Enter", action: "Sends the correction when the field is not empty. Activates Send, or a suggestion, when that control is focused." },
+    { key: "Space", action: "Activates Send or a suggestion when it is focused. In the field, types a space." },
+    { key: "Escape", action: "Clears an unsent correction. The answer keeps writing." },
+  ],
   "human-override": [
     { key: "Enter", action: "Activates the focused button. In the field, saves the edit and moves focus back to Change." },
     { key: "Space", action: "Activates the focused button. In the field, types a space." },

@@ -15,7 +15,7 @@ describe("component moments", () => {
       [
         ["While it works", ["StreamingText", "GenerativeAnswer", "ThinkingState", "ToolCallFeed", "RunNode", "RunGraph", "StepPicker", "RunLog", "RunHistory", "RunChat", "AgentHarness", "StepInspector", "ExpressionField", "PinnedOutput"]],
         ["How sure it is", ["ConfidenceBar"]],
-        ["Where you step in", ["HumanOverride", "AgentDecisionCard", "WaitForPerson", "ConnectionPicker"]],
+        ["Where you step in", ["InterruptAnswer", "HumanOverride", "AgentDecisionCard", "WaitForPerson", "ConnectionPicker"]],
         ["When it fails", ["FallbackBoundary", "StepError"]],
       ],
     );

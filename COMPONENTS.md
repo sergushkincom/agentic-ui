@@ -9,6 +9,7 @@ Live docs for each: `/components/<slug>` on the docs site.
 - StepInspector — `step-inspector`
 - ExpressionField — `expression-field`
 - PinnedOutput — `pinned-output`
+- InterruptAnswer — `interrupt-answer`
 - HumanOverride — `human-override`
 - ToolCallFeed — `tool-call-feed`
 - RunNode — `run-node`

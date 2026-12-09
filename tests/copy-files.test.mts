@@ -123,6 +123,10 @@ const EXPECTED: Record<string, { files: string[]; packages: string[] }> = {
     files: [TOKENS, "src/components/agentic/marks.tsx", "src/components/agentic/pinned-output.tsx"],
     packages: ["react"],
   },
+  "interrupt-answer": {
+    files: [TOKENS, "src/components/agentic/interrupt-answer.tsx", "src/components/agentic/marks.tsx"],
+    packages: ["react"],
+  },
   "human-override": {
     files: [TOKENS, "src/components/agentic/human-override.tsx", "src/components/agentic/marks.tsx"],
     packages: ["react"],

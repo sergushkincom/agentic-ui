@@ -28,7 +28,7 @@ const PRINCIPLES = [
     n: "03",
     title: "Always leave a way in",
     lead: "Every agent output can be overridden, rejected or done by hand. Corrections stick.",
-    body: "Authorship stays on the field: Filled by agent, or Changed by you. After an override the field keeps the agent's value in view and says the agent won't overwrite yours. Going back to that value is one click, so overriding never feels risky. Approve and reject are the same kind of door, and the outcome says who decided. When the agent is slow, or doesn't come back, the way to do the task yourself is a primary button, not a footnote. Failure says nothing was changed. That is the first thing people worry about.",
+    body: "Authorship stays on the field: Filled by agent, or Changed by you. While an answer is still being written, a person can steer it. The stream holds, the correction sits in the sentence, and the words that no longer stand stay struck. After an override the field keeps the agent's value in view and says the agent won't overwrite yours. Going back to that value is one click, so overriding never feels risky. Approve and reject are the same kind of door, and the outcome says who decided. When the agent is slow, or doesn't come back, the way to do the task yourself is a primary button, not a footnote. Failure says nothing was changed. That is the first thing people worry about.",
   },
 ] as const;
 

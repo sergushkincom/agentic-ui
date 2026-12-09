@@ -26,7 +26,7 @@ describe("shadcn registry index", () => {
     assert.equal(index.name, "agentic-ui");
     assert.equal(index.homepage, SITE_ORIGIN);
     assert.equal(index.items.length, COMPONENTS.length);
-    assert.equal(index.items.length, 21);
+    assert.equal(index.items.length, 22);
     index.items.forEach((item, position) => {
       const component = COMPONENTS[position];
       assert.equal(item.name, component.slug);

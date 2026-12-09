@@ -64,6 +64,7 @@ const HANDLED: Record<string, string[]> = {
   "step-inspector": ["Enter", "Space", "Arrow Down", "Arrow Up", "Home", "End"],
   "expression-field": ["Enter", "Space", "Escape", "Arrow Down", "Arrow Up", "Home", "End"],
   "pinned-output": ["Enter", "Space", "Escape"],
+  "interrupt-answer": ["Enter", "Space", "Escape"],
   "human-override": ["Enter", "Space", "Escape"],
   "tool-call-feed": ["Enter", "Space", "Arrow Down", "Arrow Up", "Home", "End", "Tab", "Shift + Tab"],
   "run-node": ["None"],

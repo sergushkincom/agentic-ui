@@ -6,6 +6,13 @@ export {
   type GenerativeBlockState,
   type GenerativeStatus,
 } from "./generative-answer";
+export {
+  InterruptAnswer,
+  type InterruptAnswerProps,
+  type InterruptPhase,
+  type InterruptSpan,
+  type InterruptSuggestion,
+} from "./interrupt-answer";
 export { AgentHarness, type AgentHarnessProps, type HarnessSocket } from "./agent-harness";
 export { ThinkingState, type ThinkingStateProps, type ThinkingStep } from "./thinking-state";
 export { RunLog, type RunLogProps, type RunLogStep, type RunLogSide } from "./run-log";

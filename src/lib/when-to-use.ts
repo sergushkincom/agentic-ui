@@ -33,8 +33,8 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
         when: "the person is waiting on a plan: the current step, the elapsed time, and a folded list of steps. It does not stream the model's reasoning.",
       },
       {
-        slug: "tool-call-feed",
-        when: "you are showing calls into other systems. Each row leads with a sentence a person can read, and the tool name and raw input stay folded.",
+        slug: "interrupt-answer",
+        when: "the person should change the answer while it is still being written, not only stop it. A steer holds the stream and leaves the dropped words struck.",
       },
       {
         slug: "generative-answer",
@@ -210,6 +210,22 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
       },
     ],
   },
+  "interrupt-answer": {
+    useWhen: [
+      "The agent is still writing an answer, and a person may need to correct it before the ending lands.",
+      "The correction should stay visible in the sentence, and the words that no longer stand should stay on screen, struck, so the change can be checked.",
+    ],
+    instead: [
+      {
+        slug: "streaming-text",
+        when: "the person only needs to read the answer as it arrives, or stop it. A stop keeps what arrived and does not rewrite the ending.",
+      },
+      {
+        slug: "human-override",
+        when: "the agent already filled in one field, and the person should take that value over. This component steers a sentence, not a field.",
+      },
+    ],
+  },
   "human-override": {
     useWhen: [
       "The agent filled in one field, and a person may take it over in a single step.",
@@ -221,8 +237,8 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
         when: "the person is approving or rejecting a whole action, not correcting one field.",
       },
       {
-        slug: "confidence-bar",
-        when: "you are showing how sure the agent is, in words and a percentage, not offering a value to change.",
+        slug: "interrupt-answer",
+        when: "the correction belongs inside an answer that is still being written, not on a field the agent already filled in.",
       },
       {
         slug: "expression-field",
