@@ -4,8 +4,6 @@
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Live docs](https://img.shields.io/badge/Live-agentic--ui--docs.vercel.app-000000?logo=vercel)](https://agentic-ui-docs.vercel.app)
 
-[DENYS: one sentence, in your words, on what this library is for.]
-
 React components for products where an agent does part of the work: streaming text, generative answers, thinking states, confidence, step inspection, expressions, pinned output, human override, tool calls, decisions and fallbacks.
 
 Every component answers one question people actually ask when software acts for them: **what is it doing, how sure is it, and where can I step in?**
