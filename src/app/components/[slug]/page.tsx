@@ -13,6 +13,7 @@ import { Anatomy } from "@/components/site/anatomy";
 import { CodeBlock } from "@/components/site/code-block";
 import { CopyPageMarkdown } from "@/components/site/copy-page-markdown";
 import { PlatformBadges } from "@/components/site/platform-badges";
+import { FigmaFrameLink } from "@/components/site/figma-frame-link";
 import { FilesToCopy } from "@/components/site/files-to-copy";
 import { KeyboardTable } from "@/components/site/keyboard-table";
 import { WhenToUse } from "@/components/site/when-to-use";
@@ -82,6 +83,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </div>
           <p className="max-w-2xl text-[16px] leading-relaxed text-[var(--fg-muted)]">{c.summary}</p>
           <PlatformBadges />
+          <FigmaFrameLink slug={c.slug} name={c.name} />
           <CodeBlock layout="command" code={shadcnInstallCommand(c.slug)} label={`${c.name} install`} />
         </header>
 
