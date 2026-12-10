@@ -11,6 +11,7 @@ How this repo is organized, and how to add a component.
 - `src/app/r/[name]/route.ts` — one shadcn registry item at `/r/<slug>.json`, built by `src/lib/registry-item.ts` from the component's imports.
 - `src/app/r/registry.json/route.ts` — the registry index, built by `src/lib/registry-index.ts` from `COMPONENTS`.
 - `src/lib/keyboard-interactions.ts`, `src/lib/when-to-use.ts`, `src/lib/anatomy.ts` — the tables and sections on the docs page. Keyboard and when-to-use cover every slug. Anatomy is omitted when a component has no entry.
+- `src/lib/figma-frames.ts` — the Figma frame for each slug, shown as a "Figma" link in the docs page header. `null` until the frame exists; no link is shown.
 - `COMPONENTS.md` — the slug list. `README.md` — the question table. `docs/PROJECT.md` — goals and status.
 
 ## Add a component
@@ -20,7 +21,8 @@ How this repo is organized, and how to add a component.
 3. Add a `COMPONENTS` entry in `src/lib/registry.ts`: slug, name, moment, file, summary, question, decisions, usage, props, a11y, notBuilt. Prop names must match the Props type. `tests/props-sync.test.mts` checks that.
 4. Add the slug to `src/lib/keyboard-interactions.ts` and `src/lib/when-to-use.ts`. Add anatomy in `src/lib/anatomy.ts` when the component has parts worth naming.
 5. The registry item and `/r/registry.json` pick the new entry up from `COMPONENTS`. There is no second registry file to edit.
-6. Docs: a row in `README.md` (the component and its design question) and a line in `COMPONENTS.md`.
-7. Run `npm test`, `npm run typecheck` and `npm run lint`. `npm run test:e2e` covers the docs pages with axe.
+6. Add the slug to `src/lib/figma-frames.ts`: the URL of the component's own frame (Figma, "Copy link to selection"), or `null` until it exists.
+7. Docs: a row in `README.md` (the component and its design question) and a line in `COMPONENTS.md`.
+8. Run `npm test`, `npm run typecheck` and `npm run lint`. `npm run test:e2e` covers the docs pages with axe.
 
 The fake scenario on every page is an agent matching a supplier invoice to a purchase order. Keep new demos inside that story.
