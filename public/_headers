@@ -1,5 +1,7 @@
 # Cloudflare Pages. These paths have no file extension, so the type is set here.
 # A header set twice is joined, so each path belongs to one rule.
+# /r/*.json already has a type from the extension. A rule on /r/* would also
+# label the 404 page as JSON.
 
 /opengraph-image
   Content-Type: image/png
@@ -9,9 +11,6 @@
 
 /components/:slug/opengraph-image
   Content-Type: image/png
-
-/r/*
-  Content-Type: application/json; charset=utf-8
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8

@@ -13,10 +13,6 @@
       "headers": [{ "key": "Content-Type", "value": "image/png" }]
     },
     {
-      "source": "/r/:name",
-      "headers": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }]
-    },
-    {
       "source": "/llms.txt",
       "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
     }
