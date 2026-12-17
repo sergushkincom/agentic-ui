@@ -1,6 +1,14 @@
+import { COMPONENTS } from "@/lib/registry";
 import { registryItem } from "@/lib/registry-item";
 
-export const runtime = "nodejs";
+// Built once at deploy time, so `npx shadcn add .../r/<name>.json` reads a static file
+// instead of starting a server function on every install (hosting rule 1, 13.12.2026).
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return COMPONENTS.flatMap((c) => [{ name: `${c.slug}.json` }, { name: c.slug }]);
+}
 
 export async function GET(_request: Request, context: { params: Promise<{ name: string }> }) {
   const { name } = await context.params;

@@ -46,7 +46,12 @@ jobs:
         run: npm run lint
 
       - name: Production build
-        run: npm run build
+        run: set -o pipefail && npm run build 2>&1 | tee build-output.txt
+
+      # Hosting rule 5 (13.12.2026): fail if a visit would run a server function
+      # (middleware, proxy or a route rendered on demand). Same script as design-engineer-site.
+      - name: Cost guard
+        run: node scripts/cost-guard.mjs
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium

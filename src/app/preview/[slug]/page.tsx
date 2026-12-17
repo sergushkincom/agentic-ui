@@ -4,6 +4,9 @@ import { PreviewStage } from "@/components/site/preview-stage";
 import { COMPONENTS, getComponent } from "@/lib/registry";
 import { SITE_TITLE } from "@/lib/site";
 
+/** Only the slugs from generateStaticParams. Required by `output: "export"`. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return COMPONENTS.map((component) => ({ slug: component.slug }));
 }

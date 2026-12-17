@@ -44,6 +44,7 @@ describe("shadcn registry index", () => {
     const route = read("src/app/r/registry.json/route.ts");
     assert.match(route, /registryIndex\(\)/);
     assert.match(route, /Response\.json/);
+    assert.match(route, /dynamic = "force-static"/);
     const text = llmsTxt();
     assert.ok(text.includes(`${SITE_ORIGIN}/r/registry.json`));
   });

@@ -19,6 +19,9 @@ import { KeyboardTable } from "@/components/site/keyboard-table";
 import { WhenToUse } from "@/components/site/when-to-use";
 import { DemoPanel } from "../demo-panel";
 
+/** Only the slugs from generateStaticParams. Required by `output: "export"`. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return COMPONENTS.map((c) => ({ slug: c.slug }));
 }

@@ -29,6 +29,7 @@ describe("llms.txt", () => {
     const route = read("src/app/llms.txt/route.ts");
     assert.match(route, /llmsTxt\(\)/);
     assert.match(route, /text\/plain/);
+    assert.match(route, /dynamic = "force-static"/);
   });
 
   it("keeps the agent run description in step with its page", () => {

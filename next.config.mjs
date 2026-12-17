@@ -1,9 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // The registry route reads component sources with fs. Trace them into the server bundle.
-  outputFileTracingIncludes: {
-    "/r/[name]": ["./src/components/agentic/**/*", "./src/app/tokens.css", "./src/app/globals.css"],
-  },
+  // Static files in `out/`, for Cloudflare Pages. There is no image optimizer without a server.
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
