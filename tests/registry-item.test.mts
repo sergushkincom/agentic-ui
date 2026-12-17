@@ -68,6 +68,9 @@ describe("shadcn registry item", () => {
     const route = read("src/app/r/[name]/route.ts");
     assert.match(route, /registryItem\(slug\)/);
     assert.match(route, /name\.endsWith\("\.json"\)/);
+    assert.match(route, /dynamic = "force-static"/);
+    assert.match(route, /dynamicParams = false/);
+    assert.match(route, /generateStaticParams/);
     const page = read("src/app/components/[slug]/page.tsx");
     assert.match(page, /installCommand=\{shadcnInstallCommand\(c\.slug\)\}/);
     const ui = read("src/components/site/files-to-copy.tsx");

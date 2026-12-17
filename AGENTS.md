@@ -14,6 +14,8 @@ How this repo is organized, and how to add a component.
 - `src/lib/figma-frames.ts` — the Figma frame for each slug, shown as a "Figma" link in the docs page header. `null` until the frame exists; no link is shown.
 - `COMPONENTS.md` — the slug list. `README.md` — the question table. `docs/PROJECT.md` — goals and status.
 
+The site is a static export (`output: "export"` in `next.config.mjs`). `npm run build` writes `out/`, which Cloudflare Pages serves. `npm start` serves that folder. A route has to be static (`dynamic = "force-static"`). A dynamic segment also needs `generateStaticParams` and `dynamicParams = false`. CI runs `scripts/cost-guard.mjs` and fails if a route would render on demand.
+
 ## Add a component
 
 1. Add `src/components/agentic/<slug>.tsx`. Export the component and a `<Name>Props` type alias. Export both from `src/components/agentic/index.ts`.

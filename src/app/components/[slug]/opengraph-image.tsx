@@ -5,6 +5,10 @@ import { COMPONENTS, getComponent } from "@/lib/registry";
 export const alt = "agentic-ui component";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
+export const dynamic = "force-static";
+
+/** Only the slugs from generateStaticParams. Required by `output: "export"`. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return COMPONENTS.map((c) => ({ slug: c.slug }));
