@@ -1,6 +1,7 @@
 "use client";
 
 import { Demo } from "@/app/components/demos";
+import { PreviewCanvas, PreviewSwitches, usePreviewViewport, type PreviewViewport } from "@/components/site/preview-viewport";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
@@ -43,11 +44,46 @@ export function PreviewStage({
   name,
   mode,
   onClose,
+  viewport,
 }: {
   slug: string;
   name: string;
   mode: "dialog" | "page";
   onClose?: () => void;
+  /** Shared with the inline preview. Omitted on the recording route, which keeps its own. */
+  viewport?: PreviewViewport;
+}) {
+  if (viewport) return <PreviewStageFrame slug={slug} name={name} mode={mode} onClose={onClose} viewport={viewport} />;
+  return <PreviewStageOwn slug={slug} name={name} mode={mode} onClose={onClose} />;
+}
+
+function PreviewStageOwn({
+  slug,
+  name,
+  mode,
+  onClose,
+}: {
+  slug: string;
+  name: string;
+  mode: "dialog" | "page";
+  onClose?: () => void;
+}) {
+  const viewport = usePreviewViewport();
+  return <PreviewStageFrame slug={slug} name={name} mode={mode} onClose={onClose} viewport={viewport} />;
+}
+
+function PreviewStageFrame({
+  slug,
+  name,
+  mode,
+  onClose,
+  viewport,
+}: {
+  slug: string;
+  name: string;
+  mode: "dialog" | "page";
+  onClose?: () => void;
+  viewport: PreviewViewport;
 }) {
   const router = useRouter();
   const titleId = useId();
@@ -150,24 +186,27 @@ export function PreviewStage({
       onKeyDown={onStageKeyDown}
       className="preview-in relative z-10 flex h-[90vh] w-[90vw] max-w-[100%] flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg)]"
     >
-      <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--border)] px-3 sm:px-4">
+      <div className="flex min-h-11 shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[var(--border)] px-3 py-1.5 sm:px-4">
         {title}
-        <div className="flex shrink-0 items-center gap-0.5">
-          <button type="button" onClick={replay} className={quiet}>
-            Replay
-          </button>
-          <button type="button" onClick={copyLink} className={quiet}>
-            Copy link
-          </button>
-          {mode === "page" ? (
-            <Link href={`/components/${slug}`} className={closeAction}>
-              Close
-            </Link>
-          ) : (
-            <button type="button" onClick={leave} className={closeAction}>
-              Close
+        <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
+          <PreviewSwitches viewport={viewport} />
+          <div className="flex items-center gap-0.5">
+            <button type="button" onClick={replay} className={quiet}>
+              Replay
             </button>
-          )}
+            <button type="button" onClick={copyLink} className={quiet}>
+              Copy link
+            </button>
+            {mode === "page" ? (
+              <Link href={`/components/${slug}`} className={closeAction}>
+                Close
+              </Link>
+            ) : (
+              <button type="button" onClick={leave} className={closeAction}>
+                Close
+              </button>
+            )}
+          </div>
         </div>
       </div>
       <p className="sr-only">Escape closes this view. Replay restarts the demo.</p>
@@ -175,9 +214,11 @@ export function PreviewStage({
         {notice}
       </p>
       <div className="flex min-h-0 flex-1 justify-center overflow-auto px-6 py-10 sm:px-16 sm:py-14">
-        <div key={take} className="m-auto w-full max-w-2xl">
-          <Demo slug={slug} />
-        </div>
+        <PreviewCanvas viewport={viewport} variant="stage">
+          <div key={take}>
+            <Demo slug={slug} />
+          </div>
+        </PreviewCanvas>
       </div>
     </div>
   );

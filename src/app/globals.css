@@ -279,6 +279,30 @@ html[data-expanded-preview] footer {
   }
 }
 
+/* Component preview. Both widths are lengths, so the column eases to 375px.
+   The stage is a little wider on desktop than the inline preview. */
+.preview-canvas {
+  width: 100%;
+  min-width: 0;
+  max-width: 36rem;
+  transition: max-width 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.preview-stage-canvas {
+  max-width: 42rem;
+}
+
+.preview-canvas[data-preview-width="mobile"] {
+  max-width: 375px;
+  box-shadow: inset 1px 0 0 var(--border), inset -1px 0 0 var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-canvas {
+    transition: none;
+  }
+}
+
 /* Command palette. Opacity only, so the dialog's position stays put. */
 .command-palette-in {
   animation: command-palette-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;

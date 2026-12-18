@@ -2,7 +2,9 @@
  * agentic-ui tokens. Components only read these variables, so a product can restyle the
  * library by overriding them, without touching component code.
  * Light by default, dark via the system preference.
- * data-theme="light" or data-theme="dark" on the document overrides that preference.
+ * data-theme="light" or data-theme="dark" overrides that preference.
+ * On the document it themes the site. On a descendant it themes only that subtree,
+ * so a component preview can be light or dark while the rest of the site stays put.
  */
 :root {
   color-scheme: light dark;
@@ -60,8 +62,10 @@
   }
 }
 
-/* Explicit choice. Higher specificity than the system query, so it wins in either direction. */
-:root[data-theme="light"] {
+/* Explicit choice. On the document this beats the system query. The same declaration
+   on any element themes only that element and what is inside it. */
+:root[data-theme="light"],
+[data-theme="light"] {
   color-scheme: light;
   --bg: #fafafa;
   --surface: #ffffff;
@@ -81,7 +85,8 @@
   --risk-soft: rgba(196, 49, 75, 0.1);
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   color-scheme: dark;
   --bg: #111113;
   --surface: #1c1c1e;
