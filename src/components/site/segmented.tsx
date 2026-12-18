@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 /** Scenario switch for the demos. Radio group semantics, arrow keys move between options. */
 export function Segmented<T extends string>({
   label,
@@ -8,10 +10,13 @@ export function Segmented<T extends string>({
   onChange,
 }: {
   label: string;
-  options: { value: T; label: string }[];
-  value: T;
+  options: { value: T; label: ReactNode }[];
+  /** Null leaves the group with nothing selected yet, and the first option in the tab order. */
+  value: T | null;
   onChange: (v: T) => void;
 }) {
+  const checkedIndex = options.findIndex((o) => o.value === value);
+
   return (
     <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-0.5 rounded-[var(--radius-md)] bg-[var(--surface-2)] p-0.5">
       {options.map((o, i) => {
@@ -22,7 +27,7 @@ export function Segmented<T extends string>({
             type="button"
             role="radio"
             aria-checked={on}
-            tabIndex={on ? 0 : -1}
+            tabIndex={checkedIndex === -1 ? (i === 0 ? 0 : -1) : on ? 0 : -1}
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => {
               const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;

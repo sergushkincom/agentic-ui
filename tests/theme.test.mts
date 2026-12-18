@@ -52,6 +52,8 @@ describe("theme", () => {
 
     assert.match(explicitLightBody, /color-scheme:\s*light/);
     assert.match(explicitDarkBody, /color-scheme:\s*dark/);
+    assert.match(css, /:root\[data-theme="light"\],\s*\[data-theme="light"\]/);
+    assert.match(css, /:root\[data-theme="dark"\],\s*\[data-theme="dark"\]/);
 
     for (const [name, darkValue] of dark) {
       const lightValue = light.get(name);
