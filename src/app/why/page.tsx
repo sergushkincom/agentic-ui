@@ -189,7 +189,7 @@ export default function WhyPage() {
           </h2>
           <p className="text-[15px] leading-relaxed text-[var(--fg-muted)]">
             Written by{" "}
-            <a href="https://sergushkin.com" target="_blank" rel="noreferrer" className={link}>
+            <a href="https://sergushkin.dev" target="_blank" rel="noreferrer" className={link}>
               Denys Sergushkin
               <span aria-hidden="true"> ↗</span>
               <span className="sr-only"> (opens in a new tab)</span>
