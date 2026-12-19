@@ -38,4 +38,15 @@ describe("figma frames", () => {
     const page = readFileSync(new URL("../src/app/components/[slug]/page.tsx", import.meta.url), "utf8");
     assert.match(page, /<FigmaFrameLink slug=\{c\.slug\} name=\{c\.name\} \/>/);
   });
+
+  it("reads the static JSON map and labels the link Open in Figma", () => {
+    const json = JSON.parse(readFileSync(new URL("../src/data/figma-links.json", import.meta.url), "utf8")) as Record<
+      string,
+      string | null
+    >;
+    assert.deepEqual(json, FIGMA_FRAMES);
+    const link = readFileSync(new URL("../src/components/site/figma-frame-link.tsx", import.meta.url), "utf8");
+    assert.match(link, /Open in Figma/);
+    assert.match(link, /if \(!href\) return null/);
+  });
 });

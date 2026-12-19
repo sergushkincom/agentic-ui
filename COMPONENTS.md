@@ -2,7 +2,7 @@
 
 Live docs for each: `/components/<slug>` on the docs site.
 
-Figma: each docs page links to the component's frame once it exists. The map is `src/lib/figma-frames.ts`. No component has a frame yet.
+Figma: each docs page shows "Open in Figma" once the component has a frame. The map is `src/data/figma-links.json`. No component has a frame yet.
 
 - StreamingText — `streaming-text`
 - GenerativeAnswer — `generative-answer`

@@ -29,7 +29,7 @@ export function SiteFooter() {
             {l.label}
           </a>
         ))}
-        <a href="https://sergushkin.com" target="_blank" rel="noreferrer" className={link}>
+        <a href="https://sergushkin.dev" target="_blank" rel="noreferrer" className={link}>
           Built by <span className="text-[var(--fg)]">Denys Sergushkin</span>
           <span aria-hidden="true"> ↗</span>
         </a>
