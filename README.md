@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/sergushkincom/agentic-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sergushkincom/agentic-ui/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Live docs](https://img.shields.io/badge/Live-agentic--ui--docs.vercel.app-000000?logo=vercel)](https://agentic-ui-docs.vercel.app)
+[![Live docs](https://img.shields.io/badge/Live-agentic--ui.sergushkin.dev-000000)](https://agentic-ui.sergushkin.dev)
 
 React components for products where an agent does part of the work: streaming text, generative answers, thinking states, confidence, step inspection, expressions, pinned output, human override, tool calls, decisions and fallbacks.
 
 Every component answers one question people actually ask when software acts for them: **what is it doing, how sure is it, and where can I step in?**
 
-**Live docs:** [agentic-ui-docs.vercel.app](https://agentic-ui-docs.vercel.app)
+**Live docs:** [agentic-ui.sergushkin.dev](https://agentic-ui.sergushkin.dev)
 
 ![Agentic UI live docs homepage with component cards and implementation guidance](docs/agentic-ui-home.png)
 
@@ -54,14 +54,14 @@ AgentDecisionCard and the approval mode of WaitForPerson share `Consequences`: w
 Not an npm package, on purpose. The shadcn CLI copies the source into your project.
 
 ```bash
-npx shadcn add https://agentic-ui-docs.vercel.app/r/confidence-bar.json
+npx shadcn add https://agentic-ui.sergushkin.dev/r/confidence-bar.json
 ```
 
-That adds ConfidenceBar. Each component page on the docs site has the command for that component. The registry index is [https://agentic-ui-docs.vercel.app/r/registry.json](https://agentic-ui-docs.vercel.app/r/registry.json). Then import the tokens next to Tailwind (`@import "./tokens.css";`) and use `import { ConfidenceBar } from "@/components/agentic"`. Needs React 19 and Tailwind CSS 4. Components read colours from CSS variables in `tokens.css` (light and dark), so restyling is overriding tokens. Authorship has its own pair of tokens: `--agent` for what the agent wrote, `--human` for what a person changed.
+That adds ConfidenceBar. Each component page on the docs site has the command for that component. The registry index is [https://agentic-ui.sergushkin.dev/r/registry.json](https://agentic-ui.sergushkin.dev/r/registry.json). Then import the tokens next to Tailwind (`@import "./tokens.css";`) and use `import { ConfidenceBar } from "@/components/agentic"`. Needs React 19 and Tailwind CSS 4. Components read colours from CSS variables in `tokens.css` (light and dark), so restyling is overriding tokens. Authorship has its own pair of tokens: `--agent` for what the agent wrote, `--human` for what a person changed.
 
 ### In a React Flow canvas
 
-When a run branches, use the components as custom nodes in [React Flow](https://reactflow.dev) (`@xyflow/react`, MIT). The example at [/examples/react-flow](https://agentic-ui-docs.vercel.app/examples/react-flow) renders each step as a `RunNode`, puts a `ConfidenceBar` under the match, labels each edge with how many items moved, and stops the run at a person before payment. The components do not depend on React Flow. Only the example installs it. Source: `src/app/examples/react-flow/flow-run.tsx`, scripted frames in `src/lib/flow-run.ts`.
+When a run branches, use the components as custom nodes in [React Flow](https://reactflow.dev) (`@xyflow/react`, MIT). The example at [/examples/react-flow](https://agentic-ui.sergushkin.dev/examples/react-flow) renders each step as a `RunNode`, puts a `ConfidenceBar` under the match, labels each edge with how many items moved, and stops the run at a person before payment. The components do not depend on React Flow. Only the example installs it. Source: `src/app/examples/react-flow/flow-run.tsx`, scripted frames in `src/lib/flow-run.ts`.
 
 ## Run the docs site
 
