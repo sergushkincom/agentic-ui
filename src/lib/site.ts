@@ -1,5 +1,5 @@
 /** Production docs origin. Metadata, the sitemap, and robots.txt build absolute URLs from this. */
-export const SITE_ORIGIN = "https://agentic-ui-docs.vercel.app";
+export const SITE_ORIGIN = "https://agentic-ui.sergushkin.dev";
 export const SITE_URL = SITE_ORIGIN;
 
 export const SITE_TITLE = "agentic-ui";
