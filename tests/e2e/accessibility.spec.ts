@@ -7,6 +7,8 @@ const routes = ["/", "/changelog", ...COMPONENTS.map((component) => `/components
 test.describe("production docs accessibility", () => {
   for (const route of routes) {
     test(`has no serious or critical axe violations: ${route}`, async ({ page }) => {
+      // Scan the settled page. A label caught halfway through its fade-in reads as low contrast.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(route, { waitUntil: "domcontentloaded" });
       await expect(page.locator("main")).toBeVisible();
 
