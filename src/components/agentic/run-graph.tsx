@@ -63,7 +63,7 @@ export function RunGraph({ steps, phase, onExecute, onAdd }: RunGraphProps) {
       <div className="relative flex flex-col gap-3 p-3">
         <PhasePill phase={phase} onExecute={onExecute} />
         <div className="flex min-w-0 items-stretch">
-          <div ref={scrollerRef} className="flex min-w-0 flex-1 items-stretch overflow-x-auto">
+          <div ref={scrollerRef} role="group" aria-label="Steps" tabIndex={0} className="flex min-w-0 flex-1 items-stretch overflow-x-auto">
             {steps.map((step, index) => {
               const next = steps[index + 1];
               return (

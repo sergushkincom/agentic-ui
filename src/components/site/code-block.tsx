@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useScrollable } from "./use-scrollable";
 
 /**
  * Copy during the click, including a click the browser fires for Space or Enter.
@@ -64,6 +65,7 @@ const copyButtonClass =
   "rounded-[var(--radius-md)] bg-[var(--surface)] px-2 py-1 text-[12px] font-medium text-[var(--fg-muted)] transition-colors duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-[var(--fg)] motion-reduce:transition-none";
 
 export function CodeBlock({ code, label = "Code", layout = "block" }: { code: string; label?: string; layout?: "block" | "command" }) {
+  const { ref, scrollable } = useScrollable<HTMLPreElement>();
   if (layout === "command") {
     return (
       <div className="flex min-w-0 items-center gap-2 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-2)] py-1.5 pr-1.5 pl-3">
@@ -77,7 +79,7 @@ export function CodeBlock({ code, label = "Code", layout = "block" }: { code: st
   return (
     <div className="relative min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-2)]">
       <CopyButton code={code} label={label} className={`absolute top-2 right-2 ${copyButtonClass}`} />
-      <pre aria-label={label} className="overflow-x-auto p-4 pr-16 font-[family-name:var(--mono)] text-[12px] leading-relaxed">
+      <pre ref={ref} role={scrollable ? "region" : undefined} aria-label={label} tabIndex={scrollable ? 0 : undefined} className="overflow-x-auto p-4 pr-16 font-[family-name:var(--mono)] text-[12px] leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>
