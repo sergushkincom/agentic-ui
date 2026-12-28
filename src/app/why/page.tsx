@@ -84,6 +84,11 @@ const NOT_BUILT: { slug: string; name: string; note: string }[] = [
     note: "is not an editor. It does not pan, zoom, rewire, delete a step, or branch.",
   },
   {
+    slug: "plan-before-run",
+    name: "PlanBeforeRun",
+    note: "does not drag a step, and it does not add a new kind of step. Reorder is Move up and Move down.",
+  },
+  {
     slug: "step-picker",
     name: "StepPicker",
     note: "does not invent a new kind of step, and it does not drag one onto the chain.",

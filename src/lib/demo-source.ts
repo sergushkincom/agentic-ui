@@ -25,6 +25,7 @@ export const DEMO_SOURCE_FILES: Record<string, { file: string; exportName: strin
   "run-graph": { file: "src/app/components/demos/run-graph.tsx", exportName: "RunGraphDemo" },
   "step-picker": { file: "src/app/components/demos/step-picker.tsx", exportName: "StepPickerDemo" },
   "agent-decision-card": { file: "src/app/components/demos/agent-decision-card.tsx", exportName: "AgentDecisionCardDemo" },
+  "plan-before-run": { file: "src/app/components/demos/plan-before-run.tsx", exportName: "PlanBeforeRunDemo" },
   "wait-for-person": { file: "src/app/components/demos/wait-for-person.tsx", exportName: "WaitForPersonDemo" },
   "connection-picker": { file: "src/app/components/demos/connection-picker.tsx", exportName: "ConnectionPickerDemo" },
   "fallback-boundary": { file: "src/app/components/demos/fallback-boundary.tsx", exportName: "FallbackBoundaryDemo" },

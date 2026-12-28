@@ -71,6 +71,7 @@ const HANDLED: Record<string, string[]> = {
   "run-graph": ["Enter", "Space"],
   "step-picker": ["Arrow Down", "Arrow Up", "Home", "End", "Enter", "Escape"],
   "agent-decision-card": ["Enter", "Space", "Escape"],
+  "plan-before-run": ["Enter", "Space", "Escape"],
   "wait-for-person": ["Enter", "Space", "Escape"],
   "connection-picker": ["Enter", "Space", "Escape", "Arrow Down", "Arrow Up", "Home", "End", "Tab", "Shift + Tab"],
   "fallback-boundary": ["Enter", "Space"],

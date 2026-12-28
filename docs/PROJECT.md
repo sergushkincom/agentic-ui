@@ -9,7 +9,7 @@ Docs site for the agentic-ui components. The pages come first. Colour and motion
 - The line above the home title is the colour legend: `agent` and `you`, the same marks as the components. (#10)
 - The header carries the handoff mark: a violet star for the agent and a blue dot for the person. The tab icon follows light and dark. At 16 px it is the star alone. (#6)
 - Each component page header shows the MIT license, React as available, and SwiftUI and React Native as soon. The shadcn install command sits in that header.
-- The home page installs with `npx shadcn add` and opens on a Start here row: RunGraph, WaitForPerson, AgentDecisionCard, ThinkingState, ToolCallFeed, RunChat.
+- The home page installs with `npx shadcn add` and opens on a Start here row: PlanBeforeRun, RunGraph, WaitForPerson, AgentDecisionCard, ThinkingState, ToolCallFeed.
 - `/r/registry.json` lists every component from `src/lib/registry.ts`.
 - Each component page opens its live preview large, at `/preview/<slug>` or with `?view=full`, for a clean recording. Escape and Close leave it.
 - The preview frame can be desktop width or 375px wide, and light or dark, without changing the theme of the rest of the site. The column eases between the two widths. It stays still when the person asked for less motion.
@@ -18,6 +18,7 @@ Docs site for the agentic-ui components. The pages come first. Colour and motion
 - InterruptAnswer lets a person steer a streaming answer. The stream holds, their correction sits in the sentence as a chip, the words that no longer stand stay struck, and the ending is rewritten. People who asked for less motion get that change at once. The idea comes from pop-agent (MIT). No code is copied.
 - AgentDecisionCard says why it needs a person, in one line: a limit, a new recipient, or an action that deletes records. Details opens the rule. The line eases in, and stays still when the person asked for less motion.
 - `/examples/react-flow` puts RunNode and ConfidenceBar into React Flow as custom nodes. Two lookups run side by side, the match waits for both, each edge says how many items moved, and the run stops until a person confirms the cost centre. React Flow is a dependency of the docs site only, not of the components.
+- PlanBeforeRun shows the plan before the agent starts. A person can reorder a step, drop one, or rewrite the line, then press Run plan. After that the steps light up one by one. The idea comes from Magentic-UI (MIT). No code is copied.
 
 ## Next
 

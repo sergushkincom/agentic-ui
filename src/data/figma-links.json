@@ -17,6 +17,7 @@
   "run-chat": null,
   "agent-harness": null,
   "agent-decision-card": null,
+  "plan-before-run": null,
   "wait-for-person": null,
   "connection-picker": null,
   "fallback-boundary": null,

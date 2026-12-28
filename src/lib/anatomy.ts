@@ -8,6 +8,7 @@
  * StepInspector nests InputPane, ParameterPane and OutputPane.
  * GenerativeAnswer nests the reply, the assembling block, the match table and the approval card.
  * InterruptAnswer nests the phase note, the answer body (dropped words and the steer chip) and the steer field.
+ * PlanBeforeRun nests the status, each PlanStep, the step actions, and Run plan.
  */
 
 export type AnatomyNode = {
@@ -363,6 +364,39 @@ export const ANATOMY: Record<string, readonly AnatomyNode[]> = {
             },
           ],
         },
+      ],
+    },
+  ],
+  "plan-before-run": [
+    {
+      name: "PlanBeforeRun",
+      answers: "What will the agent do, and can the person still change it?",
+      children: [
+        { name: "HumanMark", answers: "Is it the person's turn to edit the plan?" },
+        { name: "AgentMark", answers: "Has the agent started the plan?" },
+        { name: "task", answers: "What is the agent about to do?" },
+        {
+          name: "PlanStatus",
+          answers: "Is the plan still open, running, or finished?",
+          children: [
+            { name: "status", answers: "Is the list in planning, running, or done?" },
+            { name: "StatusMorph", answers: "Is a step still moving, or has the plan finished?" },
+          ],
+        },
+        {
+          name: "PlanStep",
+          answers: "What is this step, and can it still be changed?",
+          children: [
+            { name: "title", answers: "What does this step say it will do?" },
+            { name: "detail", answers: "What extra does the person need to judge the step?" },
+            { name: "StepGlyph", answers: "Is this step waiting, running, or done?" },
+            { name: "StepActions", answers: "How does the person reorder, rewrite, or drop this step?" },
+          ],
+        },
+        { name: "onReorder", answers: "Where does this step move?" },
+        { name: "onEdit", answers: "What did the person rewrite?" },
+        { name: "onRemove", answers: "Which step left the plan?" },
+        { name: "onRun", answers: "Has the person started the plan they left?" },
       ],
     },
   ],

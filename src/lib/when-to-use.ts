@@ -88,6 +88,10 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
         slug: "tool-call-feed",
         when: "the record is tool calls, with a name, a status, a duration, and raw input and output, not steps written for people.",
       },
+      {
+        slug: "plan-before-run",
+        when: "the agent has not started, and the person should change the plan before it runs. This line is for waiting, not for editing.",
+      },
     ],
   },
   "run-log": {
@@ -210,6 +214,26 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
       },
     ],
   },
+  "plan-before-run": {
+    useWhen: [
+      "The agent has written a plan and has not started. A person should see the steps, change the order, drop one, or rewrite a line, then press Run plan.",
+      "After the run starts, the same list should lock and light up one step at a time, in the order the person left.",
+    ],
+    instead: [
+      {
+        slug: "run-graph",
+        when: "the run is already a chain of connected steps, and the person needs the edges and a way to start it, not a list they can rewrite.",
+      },
+      {
+        slug: "wait-for-person",
+        when: "the run has already started and stopped for a reply or an approval. This plan is the moment before anything runs.",
+      },
+      {
+        slug: "thinking-state",
+        when: "the agent is already working and the person only needs the current step and how long it has taken. They are not editing the plan.",
+      },
+    ],
+  },
   "interrupt-answer": {
     useWhen: [
       "The agent is still writing an answer, and a person may need to correct it before the ending lands.",
@@ -296,6 +320,10 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
         slug: "step-picker",
         when: "the person is choosing what comes next. The graph shows the chain they already have.",
       },
+      {
+        slug: "plan-before-run",
+        when: "the agent has not started, and the person should reorder, drop, or rewrite the steps before Run plan.",
+      },
     ],
   },
   "step-picker": {
@@ -348,6 +376,10 @@ export const WHEN_TO_USE: Record<string, WhenToUse> = {
       {
         slug: "human-override",
         when: "the person is correcting a single field the agent already filled in. The run is not paused on a question.",
+      },
+      {
+        slug: "plan-before-run",
+        when: "the agent has not started. The person is changing the plan, not answering a question the run stopped on.",
       },
     ],
   },

@@ -16,11 +16,14 @@ const PAIRS = [
   ["tool-call-feed", "step-inspector"],
   ["step-inspector", "pinned-output"],
   ["expression-field", "human-override"],
+  ["plan-before-run", "run-graph"],
+  ["plan-before-run", "wait-for-person"],
+  ["plan-before-run", "thinking-state"],
 ] as const;
 
 describe("when to use", () => {
   it("covers every component page and no extra slugs", () => {
-    assert.equal(COMPONENTS.length, 22);
+    assert.equal(COMPONENTS.length, 23);
     assert.deepEqual(Object.keys(WHEN_TO_USE).sort(), COMPONENTS.map((component) => component.slug).sort());
   });
 
