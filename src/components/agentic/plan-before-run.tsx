@@ -149,7 +149,6 @@ function PlanStep({
   const human = step.actor === "human";
   const changed = step.source === "human";
   const stepStatus = step.status ?? "pending";
-  const lit = !planning && stepStatus !== "pending";
 
   const start = () => {
     setDraft(step.title);
@@ -169,9 +168,7 @@ function PlanStep({
 
   return (
     <li
-      className={`relative flex flex-col gap-2 rounded-[var(--radius-md)] border px-2.5 py-2 ${
-        lit ? "border-[var(--border)] bg-[var(--bg)]" : "border-transparent bg-[var(--surface-2)]"
-      }`}
+      className="relative flex flex-col gap-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2"
     >
       <span
         aria-hidden="true"
@@ -281,7 +278,7 @@ function StepActions({
         type="button"
         onClick={onMoveUp}
         disabled={!onMoveUp}
-        aria-label={`Move ${title} up`}
+        aria-label={`Move up ${title}`}
         className={buttonClass.ghost}
       >
         Move up
@@ -290,7 +287,7 @@ function StepActions({
         type="button"
         onClick={onMoveDown}
         disabled={!onMoveDown || last}
-        aria-label={`Move ${title} down`}
+        aria-label={`Move down ${title}`}
         className={buttonClass.ghost}
       >
         Move down
