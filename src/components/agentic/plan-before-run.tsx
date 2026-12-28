@@ -36,7 +36,9 @@ export type PlanBeforeRunProps = {
  */
 export function PlanBeforeRun({ task, steps, status, onReorder, onRemove, onEdit, onRun }: PlanBeforeRunProps) {
   const planning = status === "planning";
-  const canRun = planning && steps.length > 0 && steps.every((step) => step.title.trim().length > 0);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  if (!planning && editingId !== null) setEditingId(null);
+  const canRun = planning && editingId === null && steps.length > 0 && steps.every((step) => step.title.trim().length > 0);
   const headingId = useId();
 
   return (
@@ -71,6 +73,8 @@ export function PlanBeforeRun({ task, steps, status, onReorder, onRemove, onEdit
               index={index}
               last={index === steps.length - 1}
               planning={planning}
+              editing={editingId === step.id}
+              onEditing={(open) => setEditingId(open ? step.id : null)}
               onMoveUp={index > 0 ? () => onReorder(index, index - 1) : undefined}
               onMoveDown={index < steps.length - 1 ? () => onReorder(index, index + 1) : undefined}
               onRemove={() => onRemove(step.id)}
@@ -85,7 +89,9 @@ export function PlanBeforeRun({ task, steps, status, onReorder, onRemove, onEdit
           <button type="button" onClick={onRun} disabled={!canRun} className={buttonClass.primary}>
             Run plan
           </button>
-          <p className="text-xs text-[var(--fg-muted)]">Nothing runs until you press this.</p>
+          <p className="text-xs text-[var(--fg-muted)]">
+            {editingId ? "Save or cancel the edit before you run the plan." : "Nothing runs until you press this."}
+          </p>
         </div>
       ) : (
         <p className="text-xs text-[var(--fg-muted)]" aria-live="polite">
@@ -128,6 +134,8 @@ function PlanStep({
   index,
   last,
   planning,
+  editing,
+  onEditing,
   onMoveUp,
   onMoveDown,
   onRemove,
@@ -137,12 +145,13 @@ function PlanStep({
   index: number;
   last: boolean;
   planning: boolean;
+  editing: boolean;
+  onEditing: (open: boolean) => void;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
   onRemove: () => void;
   onEdit: (title: string) => void;
 }) {
-  const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(step.title);
   const inputId = useId();
   const editButton = useRef<HTMLButtonElement>(null);
@@ -152,16 +161,16 @@ function PlanStep({
 
   const start = () => {
     setDraft(step.title);
-    setEditing(true);
+    onEditing(true);
   };
   const cancel = () => {
-    setEditing(false);
+    onEditing(false);
     requestAnimationFrame(() => editButton.current?.focus());
   };
   const save = () => {
     const next = draft.trim();
     if (!next) return;
-    setEditing(false);
+    onEditing(false);
     if (next !== step.title) onEdit(next);
     requestAnimationFrame(() => editButton.current?.focus());
   };

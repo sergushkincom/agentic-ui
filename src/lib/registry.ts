@@ -186,7 +186,7 @@ export const COMPONENTS: ComponentDoc[] = [
     decisions: [
       "The plan is on screen before anything runs. Until Run plan, the agent has not started.",
       "Each step can move up or down, be removed, or be rewritten. A rewritten step says Changed by you.",
-      "Run plan is the only start. An empty plan, or a step with no title, cannot run.",
+      "Run plan is the only start. An empty plan, a step with no title, or an open edit cannot run.",
       "After the run starts the list locks. Steps light up one by one, in the order the person left them.",
     ],
     usage: `<PlanBeforeRun
@@ -209,7 +209,7 @@ export const COMPONENTS: ComponentDoc[] = [
     ],
     a11y: [
       "Move up, Move down, Edit, Remove and Run plan are buttons. Each move and remove names the step.",
-      "The edit field has a label. Enter saves a title that is not empty. Escape cancels and returns focus to Edit.",
+      "The edit field has a label. Enter saves a title that is not empty. Escape cancels and returns focus to Edit. Run plan waits until the edit is saved or cancelled.",
       "Running and Done are status. Each running or finished step writes Running or Done beside the mark.",
       "A running step pulses. People who asked for less motion see the mark in place.",
     ],
