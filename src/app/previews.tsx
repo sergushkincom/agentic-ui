@@ -23,6 +23,7 @@ import {
   RunNode,
   RunGraph,
   StepPicker,
+  PlanBeforeRun,
   WaitForPerson,
 } from "@/components/agentic";
 
@@ -240,6 +241,23 @@ const PREVIEWS: Record<string, React.ReactNode> = {
         status="proposed"
         onApprove={noop}
         onReject={noop}
+      />
+    </div>
+  ),
+  "plan-before-run": (
+    <div className="origin-top-left scale-[0.78] w-[128%]">
+      <PlanBeforeRun
+        task="Match INV-2041 to PO-7718, then stop before anyone is paid."
+        status="planning"
+        onReorder={noop}
+        onRemove={noop}
+        onEdit={noop}
+        onRun={noop}
+        steps={[
+          { id: "read", title: "Read invoice INV-2041", detail: "Acme Fasteners", actor: "agent" },
+          { id: "find", title: "Find PO-7718", detail: "Open orders", actor: "agent" },
+          { id: "confirm", title: "Confirm the cost centre", detail: "4100 · Production", actor: "human" },
+        ]}
       />
     </div>
   ),

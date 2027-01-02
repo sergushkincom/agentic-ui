@@ -27,6 +27,7 @@ const MARKER: Record<string, string> = {
   "run-graph": "<RunGraph",
   "step-picker": "<StepPicker",
   "agent-decision-card": "<AgentDecisionCard",
+  "plan-before-run": "<PlanBeforeRun",
   "wait-for-person": "<WaitForPerson",
   "connection-picker": "<ConnectionPicker",
   "fallback-boundary": "<FallbackBoundary",

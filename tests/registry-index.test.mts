@@ -26,7 +26,7 @@ describe("shadcn registry index", () => {
     assert.equal(index.name, "agentic-ui");
     assert.equal(index.homepage, SITE_ORIGIN);
     assert.equal(index.items.length, COMPONENTS.length);
-    assert.equal(index.items.length, 22);
+    assert.equal(index.items.length, 23);
     index.items.forEach((item, position) => {
       const component = COMPONENTS[position];
       assert.equal(item.name, component.slug);
@@ -86,7 +86,7 @@ describe("home and readme", () => {
   it("starts with the six featured components and installs with shadcn", () => {
     assert.deepEqual(
       startHere().map((component) => component.name),
-      ["RunGraph", "WaitForPerson", "AgentDecisionCard", "ThinkingState", "ToolCallFeed", "RunChat"],
+      ["PlanBeforeRun", "RunGraph", "WaitForPerson", "AgentDecisionCard", "ThinkingState", "ToolCallFeed"],
     );
     const home = read("src/app/page.tsx");
     assert.match(home, /startHere\(\)/);

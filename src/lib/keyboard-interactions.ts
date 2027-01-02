@@ -116,6 +116,11 @@ export const KEYBOARD: Record<string, KeyboardRow[]> = {
     { key: "Space", action: "Activates the focused control: Approve, Reject, Details, the evidence disclosure, or Show N more. In the reason field, types a space." },
     { key: "Escape", action: "While the rule is open, closes it and moves focus back to Details. While a rejection reason is unsent, closes the field and moves focus back to Reject. The proposal stays open." },
   ],
+  "plan-before-run": [
+    { key: "Enter", action: "Activates the focused control: Move up, Move down, Edit, Remove, Save, Cancel, or Run plan. In the edit field, saves a title that is not empty." },
+    { key: "Space", action: "Activates the focused button. In the edit field, types a space." },
+    { key: "Escape", action: "While a step is being edited, cancels the change and moves focus back to Edit. The plan stays as it was." },
+  ],
   "wait-for-person": [
     { key: "Enter", action: "Sends a reply that is not empty. Activates Approve, Send back, or Show N more when that control is focused. In the send-back field, sends the reason." },
     { key: "Space", action: "Activates the focused button. In the reply or reason field, types a space." },

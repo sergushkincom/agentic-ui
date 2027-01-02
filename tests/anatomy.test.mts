@@ -96,6 +96,7 @@ describe("anatomy", () => {
       "agent-harness",
       "generative-answer",
       "interrupt-answer",
+      "plan-before-run",
       "run-chat",
       "run-graph",
       "run-log",

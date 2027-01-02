@@ -184,6 +184,16 @@ const EXPECTED: Record<string, { files: string[]; packages: string[] }> = {
     ],
     packages: ["react"],
   },
+  "plan-before-run": {
+    files: [
+      TOKENS,
+      "src/components/agentic/marks.tsx",
+      "src/components/agentic/plan-before-run.tsx",
+      "src/components/agentic/status-morph.tsx",
+      "src/components/agentic/stroke-morph.ts",
+    ],
+    packages: ["react"],
+  },
   "wait-for-person": {
     files: [
       TOKENS,

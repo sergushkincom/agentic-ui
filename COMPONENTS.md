@@ -11,6 +11,7 @@ Figma: each docs page shows "Open in Figma" once the component has a frame. The 
 - StepInspector — `step-inspector`
 - ExpressionField — `expression-field`
 - PinnedOutput — `pinned-output`
+- PlanBeforeRun — `plan-before-run`
 - InterruptAnswer — `interrupt-answer`
 - HumanOverride — `human-override`
 - ToolCallFeed — `tool-call-feed`

@@ -22,6 +22,7 @@ import { ToolCallFeedDemo } from "./demos/tool-call-feed";
 import { RunNodeDemo } from "./demos/run-node";
 import { RunGraphDemo } from "./demos/run-graph";
 import { StepPickerDemo } from "./demos/step-picker";
+import { PlanBeforeRunDemo } from "./demos/plan-before-run";
 import { WaitForPersonDemo } from "./demos/wait-for-person";
 
 export const DEMOS: Record<string, () => ReactNode> = {
@@ -43,6 +44,7 @@ export const DEMOS: Record<string, () => ReactNode> = {
   "run-graph": RunGraphDemo,
   "step-picker": StepPickerDemo,
   "agent-decision-card": AgentDecisionCardDemo,
+  "plan-before-run": PlanBeforeRunDemo,
   "wait-for-person": WaitForPersonDemo,
   "connection-picker": ConnectionPickerDemo,
   "fallback-boundary": FallbackBoundaryDemo,

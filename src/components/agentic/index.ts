@@ -42,6 +42,13 @@ export {
   type Consequence,
   type ReasonFieldProps,
 } from "./consequences";
+export {
+  PlanBeforeRun,
+  type PlanBeforeRunProps,
+  type PlanBeforeRunStep,
+  type PlanBeforeRunStatus,
+  type PlanBeforeRunStepStatus,
+} from "./plan-before-run";
 export { WaitForPerson, type WaitForPersonProps, type WaitMode } from "./wait-for-person";
 export { ConnectionPicker, type ConnectionPickerProps, type ConnectionAccount, type ConnectionMode } from "./connection-picker";
 export { FallbackBoundary, type FallbackBoundaryProps, type AgentRunStatus } from "./fallback-boundary";

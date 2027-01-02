@@ -21,6 +21,7 @@ RunGraph steps advance one by one, WaitForPerson asks for approval, then RunLog 
 | Component | The design question |
 |---|---|
 | `StreamingText` | How do you show an answer that is still being written, without making people read a moving target? |
+| `PlanBeforeRun` | Before the agent starts, how does a person change the plan and then watch it run? |
 | `InterruptAnswer` | How does a person steer an answer while it is still being written? |
 | `GenerativeAnswer` | When the answer is a table or a decision, how do you show it arriving as an interface, not only as text? |
 | `ThinkingState` | What does a person need to see to decide whether to keep waiting? |
@@ -94,6 +95,8 @@ The spinner on `ThinkingState` and `ToolCallFeed` draws itself into a check or a
 `GenerativeAnswer` takes the idea of a reply that is an interface, not only words, from [open-intelligent-ui](https://github.com/thesysdev/open-intelligent-ui) (MIT). The component is written here. No code is copied from that project.
 
 `InterruptAnswer` takes the idea of steering an agent while it is still answering from [pop-agent](https://github.com/duzhenxun/pop-agent) (MIT). The component is written here. No code is copied from that project.
+
+`PlanBeforeRun` takes the idea of co-planning — the person edits the plan before the agent acts — from [Magentic-UI](https://github.com/microsoft/magentic-ui) (MIT). The component is written here. No code is copied from that project.
 
 ## License
 

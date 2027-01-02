@@ -177,6 +177,49 @@ export const COMPONENTS: ComponentDoc[] = [
     notBuilt: ["Calibration. The component shows a number; making the number honest is the model team's job."],
   },
   {
+    slug: "plan-before-run",
+    name: "PlanBeforeRun",
+    moment: "where-you-step-in",
+    file: "plan-before-run.tsx",
+    summary: "The plan, before the agent starts: reorder a step, drop one, or edit the line, then run it.",
+    question: "Before the agent starts, how does a person change the plan and then watch it run?",
+    decisions: [
+      "The plan is on screen before anything runs. Until Run plan, the agent has not started.",
+      "Each step can move up or down, be removed, or be rewritten. A rewritten step says Changed by you.",
+      "Run plan is the only start. An empty plan, a step with no title, or an open edit cannot run.",
+      "After the run starts the list locks. Steps light up one by one, in the order the person left them.",
+    ],
+    usage: `<PlanBeforeRun
+  task="Match INV-2041 to PO-7718, then stop before anyone is paid."
+  steps={steps}
+  status={status}
+  onReorder={moveStep}
+  onRemove={dropStep}
+  onEdit={rewriteStep}
+  onRun={start}
+/>`,
+    props: [
+      { name: "task", type: "string", note: "What the agent is about to do, in one line." },
+      { name: "steps", type: "PlanBeforeRunStep[]", note: "id, title, detail, actor, source, status. One list, in the order they will run." },
+      { name: "status", type: '"planning" | "running" | "done"', note: "Planning lets a person change the list. Running and Done lock it." },
+      { name: "onReorder", type: "(from: number, to: number) => void", note: "Moves a step from one index to another." },
+      { name: "onRemove", type: "(id: string) => void", note: "Drops a step from the plan." },
+      { name: "onEdit", type: "(id: string, title: string) => void", note: "The rewritten title of one step." },
+      { name: "onRun", type: "() => void", note: "Starts the plan the person left." },
+    ],
+    a11y: [
+      "Move up, Move down, Edit, Remove and Run plan are buttons. Each move and remove names the step.",
+      "The edit field has a label. Enter saves a title that is not empty. Escape cancels and returns focus to Edit. Run plan waits until the edit is saved or cancelled.",
+      "Running and Done are status. Each running or finished step writes Running or Done beside the mark.",
+      "A running step pulses. People who asked for less motion see the mark in place.",
+    ],
+    notBuilt: [
+      "Dragging a step. Reorder is Move up and Move down, so a keyboard can do it.",
+      "Adding a new kind of step. That is StepPicker. This list is the plan the agent already wrote.",
+      "Pausing mid-run. A stop for a person is WaitForPerson.",
+    ],
+  },
+  {
     slug: "interrupt-answer",
     name: "InterruptAnswer",
     moment: "where-you-step-in",
@@ -902,12 +945,12 @@ export const COMPONENTS: ComponentDoc[] = [
 
 /** Homepage "Start here" row, in that order. */
 export const START_HERE = [
+  "plan-before-run",
   "run-graph",
   "wait-for-person",
   "agent-decision-card",
   "thinking-state",
   "tool-call-feed",
-  "run-chat",
 ] as const;
 
 export function getComponent(slug: string) {
