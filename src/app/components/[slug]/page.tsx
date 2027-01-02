@@ -140,7 +140,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <h2 id="props" className="site-h2">
             Props
           </h2>
-          <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--border)]">
+          <div role="region" aria-label="Props table" tabIndex={0} className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--border)]">
             <table className="w-full text-left text-[13px]">
               <thead className="bg-[var(--surface-2)] text-xs text-[var(--fg-muted)]">
                 <tr>

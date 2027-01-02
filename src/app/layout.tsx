@@ -30,6 +30,7 @@ const display = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "./" },
   title: { default: SITE_TITLE, template: SITE_TITLE_TEMPLATE },
   description: SITE_DESCRIPTION,
   openGraph: {
