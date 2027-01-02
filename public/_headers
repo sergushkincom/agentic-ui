@@ -14,3 +14,10 @@
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+
+# Framing stays open because the portfolio can embed these demos.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=63072000
